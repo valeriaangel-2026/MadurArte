@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MadurArte — Psicología del Envejecimiento</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* LAVANDA */
+  --lav-dark:#4A3880;
+  --lav-med:#7C6BAE;
+  --lav-light:#C4B3E0;
+  --lav-pale:#EAE4F7;
+  --lav-ghost:#F4F1FB;
+  /* CHAMPAGNE */
+  --champ-dark:#A8893A;
+  --champ-med:#C9A96E;
+  --champ-light:#E8D5B0;
+  --champ-pale:#F5ECD8;
+  --champ-ghost:#FAF6EE;
+  /* PIZARRA */
+  --slate-dark:#6B7A8D;
+  --slate-med:#6B7A8D;
+  --slate-light:#718096;
+  --slate-pale:#EDF2F7;
+  --slate-ghost:#F7F8FA;
+  /* LEGACY ALIASES */
+  --verde:var(--slate-dark);--verde2:var(--lav-med);--verde-claro:var(--lav-light);--verde-palido:var(--lav-pale);
+  --tierra:var(--champ-med);--tierra-claro:var(--champ-pale);--tierra-palido:var(--champ-ghost);
+  --beige:var(--slate-ghost);--beige2:var(--slate-pale);--arena:#C8C4BA;
+  --azul:var(--slate-dark);--texto:#1A1A2E;--texto-suave:#5A5A72;--blanco:#FFFFFF;--dorado:var(--champ-med);
+  --salvia:var(--lav-med);--salvia-claro:var(--lav-ghost);--salvia-medio:var(--lav-light);--salvia-oscuro:var(--lav-dark);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;color:var(--texto);background:var(--blanco);font-size:16px;line-height:1.7}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(196,179,224,.3);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:62px}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:22px;color:#4A3880;letter-spacing:.02em}
+.nav-logo-text span{color:#C9A96E;font-style:italic}
+.nav-links{display:flex;gap:2px;list-style:none;flex-wrap:wrap}
+.nav-links a{text-decoration:none;font-size:12px;font-weight:400;color:#6B7A8D;padding:5px 10px;border-radius:20px;transition:all .2s}
+.nav-links a:hover{color:#3D2D82;background:#DDD3F0}
+.nav-cta{background:#7C6BAE!important;color:white!important;font-weight:500!important}
+.nav-cta:hover{background:#4A3880!important;color:white!important}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:80px 5% 60px;background:linear-gradient(150deg,var(--beige) 0%,#EAE4F7 40%,var(--tierra-palido) 70%,var(--verde-palido) 100%);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-60px;bottom:-80px;width:420px;height:420px;border-radius:50%;border:80px solid rgba(168,197,160,.12)}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:#7C6BAE;color:white;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:1.5rem}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,4.5vw,4rem);line-height:1.15;color:#6B7A8D;margin-bottom:1.2rem}
+.hero h1 em{color:#7C6BAE;font-style:italic}
+.hero h1 strong{color:#C9A96E;font-weight:600}
+.hero-sub{font-size:16px;color:#6B7A8D;max-width:500px;margin-bottom:2rem;line-height:1.85}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn-prim{background:#4A3880;color:white;padding:11px 26px;border-radius:30px;text-decoration:none;font-weight:500;font-size:14px;transition:all .2s}
+.btn-prim:hover{background:#3D3065;transform:translateY(-1px)}
+.btn-sec{background:transparent;color:#7C6BAE;padding:11px 26px;border-radius:30px;text-decoration:none;font-weight:500;font-size:14px;border:1.5px solid #7C6BAE;transition:all .2s}
+.btn-sec:hover{background:var(--tierra-claro)}
+.hero-stats{display:flex;gap:2rem;flex-wrap:wrap}
+.hero-stat .num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;color:#C9A96E}
+.hero-stat .lab{font-size:12px;color:#6B7A8D;line-height:1.3}
+.hero-visual{display:flex;flex-direction:column;gap:14px;padding:2rem 1rem 2rem 3rem}
+.hv-card{background:white;border-radius:16px;padding:1.25rem 1.5rem;box-shadow:0 2px 16px rgba(0,0,0,.06);border:1px solid rgba(155,107,71,.08)}
+.hv-card .label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#6B7A8D;margin-bottom:4px}
+.hv-card .val{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#4A3880;font-weight:600}
+.hv-card .desc{font-size:12px;color:#6B7A8D;margin-top:2px}
+.hv-card.oscuro{background:#3D3065;border:none}
+.hv-card.oscuro .label{color:rgba(255,255,255,.5)}
+.hv-card.oscuro .val{color:#C4B3E0}
+.hv-card.oscuro .desc{color:rgba(255,255,255,.6)}
+.hv-tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.hv-tag{background:#C4B3E0;color:#3D2D82;font-size:11px;padding:3px 10px;border-radius:10px}
+
+/* COMUNES */
+section{padding:5rem 6%}
+.sec-label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#C9A96E;margin-bottom:.4rem}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.6rem);color:#6B7A8D;margin-bottom:.75rem;line-height:1.2}
+.sec-desc{font-size:15px;color:#6B7A8D;max-width:640px;line-height:1.8;margin-bottom:2.5rem}
+.divider{width:60px;height:4px;background:#8B7BC4;border-radius:2px;margin:1rem 0 2rem}
+.link-btn{display:inline-flex;align-items:center;gap:6px;background:#4A3880;color:white;font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:20px;text-decoration:none;transition:all .2s;margin-top:.5rem}
+.link-btn:hover{background:#3D3065;transform:translateY(-1px)}
+.link-btn.tierra{background:#C9A96E;color:white}
+.link-btn.tierra:hover{background:#A8893A}
+.link-btn.dorado{background:var(--dorado);color:white}
+
+/* AUDIENCIA */
+.audiencia{background:#EAE4F7}
+.aud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.25rem}
+.aud-card{border:1px solid var(--beige2);border-radius:16px;padding:1.75rem;transition:all .25s;cursor:default;position:relative;overflow:hidden}
+.aud-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:#8B7BC4;transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.aud-card:hover::before{transform:scaleX(1)}
+.aud-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(124,107,174,.25)}
+.aud-icon{font-size:1.8rem;margin-bottom:.9rem}
+.aud-card h3{font-size:15px;font-weight:500;margin-bottom:.4rem;color:var(--azul)}
+.aud-card p{font-size:13.5px;color:#6B7A8D}
+
+/* POLÍTICAS */
+.politicas{background:var(--beige)}
+.pol-section{margin-bottom:3rem}
+.pol-section-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--azul);margin-bottom:1.25rem;display:flex;align-items:center;gap:12px}
+.pol-badge{display:inline-block;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+.badge-int{background:#8FA0B0;color:white}
+.badge-lat{background:#4A3880;color:white}
+.badge-col{background:#C9A96E;color:white}
+.pol-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.pol-card{background:white;border-radius:14px;padding:1.5rem;border-left:4px solid #8B7BC4;transition:box-shadow .2s}
+.pol-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.pol-card.tierra{border-left-color:#C9A96E}
+.pol-card.azul-b{border-left-color:#6B7A8D}
+.pol-año{font-size:11px;font-weight:500;color:#6B7A8D;letter-spacing:.06em;margin-bottom:.35rem;text-transform:uppercase}
+.pol-card h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--azul);margin-bottom:.4rem}
+.pol-card p{font-size:13px;color:#6B7A8D;line-height:1.7;margin-bottom:.75rem}
+.pol-sep{height:1px;background:var(--beige2);margin:2rem 0}
+
+/* ESTUDIOS CARIBE */
+.estudios{background:#FAF6EE}
+.estudios-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.est-card{background:white;border-radius:16px;padding:1.75rem;transition:all .2s}
+.est-card:hover{box-shadow:0 6px 24px rgba(155,107,71,.12)}
+.est-tag{display:inline-block;font-size:10px;font-weight:500;padding:3px 10px;border-radius:10px;margin-bottom:.9rem;background:#C4B3E0;color:#3D2D82}
+.est-card h4{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--azul);margin-bottom:.5rem;line-height:1.4}
+.est-card p{font-size:13px;color:#6B7A8D;line-height:1.7;margin-bottom:.75rem}
+.est-meta{font-size:11px;color:var(--arena);font-style:italic}
+
+/* CIFRAS SALDARRIAGA */
+.saldarriaga{background:#6B7A8D}
+.saldarriaga .sec-label{color:#C9A96E}
+.saldarriaga .sec-title{color:white}
+.saldarriaga .sec-desc{color:rgba(255,255,255,.7)}
+.cifras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.25rem;margin-bottom:2rem}
+.cifra-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:1.5rem;text-align:center}
+.cifra-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:#C4B3E0;margin-bottom:.3rem}
+.cifra-desc{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.5}
+.cifra-fuente{font-size:10px;color:rgba(255,255,255,.4);margin-top:.4rem;font-style:italic}
+
+/* PROGRAMAS */
+.programas{background:#EAE4F7}
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:1.25rem}
+.prog-card{background:white;border-radius:16px;padding:1.75rem;transition:all .2s;border-left:4px solid #8B7BC4}
+.prog-card:hover{box-shadow:0 4px 18px rgba(181,201,183,.3)}
+.prog-ent{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+.prog-ent-gov{color:#6B58A8}
+.prog-ent-min{color:#C9A96E}
+.prog-ent-pros{color:#8FA0B0}
+.prog-card h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--azul);margin-bottom:.5rem}
+.prog-card p{font-size:13px;color:#6B7A8D;line-height:1.7;margin-bottom:.85rem}
+
+/* COGNITIVO */
+.cognitivo{background:#F0F3F7}
+.cog-table-wrap{overflow-x:auto}
+.cog-table{width:100%;border-collapse:collapse}
+.cog-table th{padding:13px 18px;text-align:left;font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase}
+.th-a{background:var(--azul);color:white}
+.th-n{background:var(--verde);color:white}
+.th-al{background:var(--tierra);color:white}
+.cog-table td{padding:13px 18px;font-size:13.5px;border-bottom:1px solid var(--beige2);vertical-align:top}
+.cog-table tr:nth-child(even) td{background:var(--beige)}
+.cog-table tr:hover td{background:var(--verde-palido)}
+.normal-t{color:#1e5c3a}
+.alerta-t{color:#7a3420}
+.alerta-pill{display:inline-block;background:#FEF3C7;color:#92400E;font-size:10px;padding:1px 7px;border-radius:7px;margin-left:4px}
+.reserva-box{margin-top:2rem;background:#3D3065;color:white;border-radius:20px;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.reserva-box h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:.6rem}
+.reserva-box p{font-size:13.5px;opacity:.82;line-height:1.8}
+.res-items{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res-item{background:rgba(255,255,255,.08);border-radius:10px;padding:9px 12px;font-size:12.5px;display:flex;align-items:center;gap:8px}
+.dot-g{width:7px;height:7px;border-radius:50%;background:#C4B3E0;flex-shrink:0}
+
+/* DEMENCIAS */
+.demencias{background:var(--beige)}
+.dem-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.dem-card{border-radius:16px;padding:1.75rem;border:1px solid var(--beige2);transition:all .2s;background:white}
+.dem-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.dem-tag{display:inline-block;font-size:10px;font-weight:500;padding:3px 10px;border-radius:10px;margin-bottom:.9rem}
+.dem-t1{background:#F5ECD8;color:#A8893A}
+.dem-t2{background:#EAE4F7;color:#4A7A4E}
+.dem-t3{background:#EAE4F7;color:#4A3880}
+.dem-t4{background:#EAE4F7;color:#4A7A4E}
+.dem-t5{background:#EAE4F7;color:#4A7A4E}
+.dem-t6{background:#EAE4F7;color:#4A3880}
+.dem-t7{background:#F5ECD8;color:#A8893A}
+.dem-t8{background:#F0F3F7;color:#8FA0B0}
+.dem-card h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--azul);margin-bottom:.5rem}
+.dem-card p{font-size:13px;color:#6B7A8D;line-height:1.7}
+.dem-sintomas{margin-top:.75rem;display:flex;flex-direction:column;gap:4px}
+.dem-sintoma{font-size:12px;color:#6B7A8D;display:flex;gap:6px}
+.dem-dot{color:var(--tierra);flex-shrink:0}
+
+/* SALUD MENTAL */
+.salud{background:#F5ECD8}
+.salud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.salud-card{background:var(--beige);border-radius:16px;padding:1.75rem}
+.s-tag{display:inline-block;font-size:10px;font-weight:500;padding:3px 10px;border-radius:10px;margin-bottom:.9rem}
+.s-dep{background:#F5ECD8;color:#A8893A}
+.s-duel{background:#EAE4F7;color:#4A3880}
+.s-ter{background:#F0F3F7;color:#8FA0B0}
+.salud-card h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--azul);margin-bottom:.6rem}
+.salud-card p{font-size:13.5px;color:#6B7A8D;margin-bottom:.9rem;line-height:1.75}
+.scale-box{background:white;border-radius:10px;padding:11px 14px}
+.scale-box p{font-size:12.5px;color:#6B7A8D;margin:0}
+.scale-name{font-weight:500;color:#6B58A8}
+
+/* MITOS */
+.mitos{background:#6B7A8D}
+.mitos .sec-label{color:#C9A96E}
+.mitos .sec-title{color:white}
+.mitos .sec-desc{color:rgba(255,255,255,.65)}
+.mitos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.mito-card{position:relative;height:195px;cursor:pointer;perspective:1000px}
+.mito-card .front,.mito-card .back{position:absolute;inset:0;border-radius:16px;padding:1.5rem;backface-visibility:hidden;transition:transform .65s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;justify-content:space-between}
+.mito-card .front{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13)}
+.mito-card .back{background:#DDD3F0;transform:rotateY(180deg)}
+.mito-card.flipped .front{transform:rotateY(-180deg)}
+.mito-card.flipped .back{transform:rotateY(0)}
+.m-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.4rem}
+.m-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:white;line-height:1.45}
+.m-hint{font-size:11px;color:rgba(255,255,255,.35)}
+.r-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#4A3880;font-weight:500;margin-bottom:.4rem}
+.r-text{font-size:13px;color:var(--texto);line-height:1.6}
+.r-hint{font-size:11px;color:#7C6BAE}
+
+/* PREVENCIÓN */
+.prevencion{background:#DDD3F0}
+.prev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.prev-card{background:white;border-radius:16px;padding:1.75rem;border:1px solid var(--beige2);transition:all .2s}
+.prev-card:hover{background:#C4B3E0;border-color:#8B7BC4}
+.prev-icon{font-size:1.6rem;margin-bottom:.9rem}
+.prev-card h3{font-size:14.5px;font-weight:500;color:var(--azul);margin-bottom:.5rem}
+.prev-card p{font-size:13px;color:#6B7A8D;line-height:1.7}
+.p-items{margin-top:.75rem;display:flex;flex-direction:column;gap:5px}
+.p-item{font-size:12.5px;color:#6B7A8D;display:flex;align-items:flex-start;gap:7px}
+.check-v{color:#6B58A8;flex-shrink:0;font-weight:500}
+
+/* TALLERES */
+.talleres{background:#EAE4F7}
+.talleres-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.taller-card{background:white;border-radius:16px;padding:1.75rem;transition:all .2s;border-left:3px solid #C4B3E0}
+.taller-card:hover{box-shadow:0 6px 24px rgba(155,107,71,.12)}
+.t-nivel{display:inline-block;font-size:10px;font-weight:500;padding:3px 10px;border-radius:10px;margin-bottom:.9rem}
+.t-n1{background:#C4B3E0;color:#3D2D82}
+.t-n2{background:#F5ECD8;color:#A8893A}
+.t-n3{background:#F0F3F7;color:#8FA0B0}
+.taller-card h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--azul);margin-bottom:.5rem}
+.taller-card p{font-size:13px;color:#6B7A8D;line-height:1.7;margin-bottom:.75rem}
+.taller-meta{display:flex;gap:12px;flex-wrap:wrap}
+.t-meta-item{font-size:11.5px;color:#6B7A8D;display:flex;align-items:center;gap:4px}
+
+/* MEDITACIÓN */
+.meditacion{background:#EAE4F7}
+.med-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.med-card{background:white;border-radius:16px;padding:1.75rem;border:1px solid #C4B3E0;transition:all .2s}
+.med-card:hover{box-shadow:0 4px 16px rgba(124,107,174,.2)}
+.med-icon{font-size:1.6rem;margin-bottom:.9rem}
+.med-card h3{font-size:15px;font-weight:500;color:var(--azul);margin-bottom:.5rem}
+.med-card p{font-size:13px;color:#6B7A8D;line-height:1.75;margin-bottom:.75rem}
+.med-steps{display:flex;flex-direction:column;gap:5px}
+.med-step{font-size:12px;color:#6B7A8D;display:flex;gap:7px}
+.step-n{color:#6B58A8;font-weight:500;flex-shrink:0}
+
+/* CRISIS */
+.crisis{background:#EAE4F7}
+.crisis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem}
+.crisis-card{background:white;border-radius:16px;padding:1.75rem;border-left:5px solid #8B7BC4;transition:all .2s}
+.crisis-card:hover{box-shadow:0 6px 20px rgba(155,107,71,.12)}
+.crisis-card h3{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--azul);margin-bottom:.4rem}
+.crisis-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:#4A3880;margin:.4rem 0}
+.crisis-card p{font-size:13px;color:#6B7A8D;line-height:1.7;margin-bottom:.6rem}
+.crisis-horario{font-size:11px;background:#C4B3E0;border-radius:8px;padding:4px 10px;display:inline-block;color:#3D2D82;font-weight:500}
+.crisis-nota{background:#C4B3E0;border-radius:14px;padding:1.25rem 1.5rem;margin-top:1.75rem;border-left:5px solid #6B58A8}
+.crisis-nota p{font-size:13.5px;color:#6B7A8D;margin:0}
+
+/* ENTRENAMIENTO CUIDADORES */
+.cuidadores{background:white}
+.cuid-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.cuid-main{background:var(--beige);border-radius:20px;padding:2rem}
+.cuid-main h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--azul);margin-bottom:.7rem}
+.cuid-main p{font-size:13.5px;color:#6B7A8D;margin-bottom:1rem;line-height:1.8}
+.burnout-list{list-style:none;display:flex;flex-direction:column;gap:7px;margin:1rem 0}
+.burnout-list li{background:white;border-radius:10px;padding:9px 13px;font-size:13px;display:flex;align-items:flex-start;gap:9px;color:var(--texto)}
+.burnout-list li::before{content:'⚠';font-size:13px;flex-shrink:0}
+.zarit-box{background:#C4B3E0;border-radius:12px;padding:1.2rem;border-left:4px solid #6B58A8}
+.zarit-box strong{display:block;font-size:13.5px;color:#3D2D82;margin-bottom:3px}
+.zarit-box p{font-size:12.5px;color:#6B7A8D;margin:0}
+.cuid-side{display:flex;flex-direction:column;gap:1.25rem}
+.autocuid-card{background:#DDD3F0;border-radius:16px;padding:1.5rem}
+.autocuid-card h4{font-size:14.5px;font-weight:500;color:var(--azul);margin-bottom:.75rem}
+.autocuid-items{display:flex;flex-direction:column;gap:7px}
+.autocuid-item{font-size:13px;color:#6B7A8D;display:flex;align-items:flex-start;gap:8px}
+.check-t{color:#6B58A8;flex-shrink:0;font-weight:500}
+.guia-card{background:#3D3065;color:white;border-radius:16px;padding:1.5rem}
+.guia-card h4{font-size:14.5px;font-weight:500;margin-bottom:.5rem}
+.guia-card p{font-size:13px;opacity:.82;margin-bottom:1rem}
+.guia-tips{display:flex;flex-direction:column;gap:6px}
+.guia-tip{font-size:12px;background:rgba(255,255,255,.1);border-radius:8px;padding:6px 10px}
+
+/* ENTRENAMIENTO ACTIVO */
+.entrena{background:#EAE4F7}
+.entrena-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.entrena-col{display:flex;flex-direction:column;gap:1.25rem}
+.entrena-card{background:white;border-radius:16px;padding:1.75rem}
+.entrena-card h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--azul);margin-bottom:.6rem}
+.entrena-card p{font-size:13.5px;color:#6B7A8D;line-height:1.75;margin-bottom:.9rem}
+.entrena-steps{display:flex;flex-direction:column;gap:7px}
+.entrena-step{font-size:13px;color:#6B7A8D;display:flex;align-items:flex-start;gap:9px}
+.step-badge{min-width:22px;height:22px;border-radius:50%;background:#C9A96E;color:white;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-badge.verde{background:#6B58A8}
+.step-badge.urgente{background:#4A3880}
+
+/* RECURSOS / ESCALAS */
+.recursos{background:#EAE4F7}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.rec-card{background:white;border-radius:16px;padding:1.75rem;border:1px solid #C4B3E0;transition:all .2s}
+.rec-card:hover{border-color:#6B58A8;box-shadow:0 6px 20px rgba(124,107,174,.2)}
+.rec-icon{font-size:1.4rem;margin-bottom:.7rem}
+.rec-card h3{font-size:15px;font-weight:500;color:var(--azul);margin-bottom:.3rem}
+.rec-card p{font-size:13px;color:#6B7A8D;margin-bottom:.6rem;line-height:1.6}
+.val-badge{font-size:11px;font-weight:500;padding:3px 10px;border-radius:8px;display:inline-block;margin-bottom:.6rem}
+.val-si{background:#C4B3E0;color:#3D2D82}
+.val-parcial{background:#F5ECD8;color:#A8893A}
+.nota-validacion{background:#C4B3E0;border-radius:12px;padding:1.1rem 1.4rem;margin-top:1.5rem;border-left:4px solid #6B58A8}
+.nota-validacion p{font-size:13px;color:#6B7A8D;margin:0}
+
+/* BIBLIOGRAFÍA */
+.biblio{background:#EAE4F7}
+.bib-list{display:flex;flex-direction:column;gap:.9rem}
+.bib-item{background:white;border-radius:12px;padding:1.2rem 1.5rem;border-left:4px solid #8B7BC4}
+.bib-item p{font-size:13.5px;color:var(--texto);line-height:1.75}
+.bib-nota{font-size:12px;color:#6B58A8;font-style:italic;margin-top:4px}
+
+/* FOOTER */
+footer{background:#6B7A8D;color:white;text-align:center;padding:3rem 5%}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:1.5rem;margin-bottom:.5rem}
+.footer-brand span{color:#C4B3E0;font-style:italic}
+footer p{font-size:13px;opacity:.6;margin-bottom:.3rem}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  nav{padding:0 1rem}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:90px 5% 50px}
+  .hero-visual{display:none}
+  .reserva-box,.cuid-grid,.entrena-grid{grid-template-columns:1fr}
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.hero-content{animation:fadeUp .7s ease both}
+.hero-visual{animation:fadeUp .9s .15s ease both}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand"><div class="nav-logo-text">Madurar<span>Arte</span></div></a>
+  <ul class="nav-links">
+    <li><a href="#politicas">Políticas</a></li>
+    <li><a href="#estudios">Región Caribe</a></li>
+    <li><a href="#saldarriaga">Cifras</a></li>
+    <li><a href="#programas">Programas</a></li>
+    <li><a href="#cognitivo">Cognición</a></li>
+    <li><a href="#demencias">Demencias</a></li>
+    <li><a href="#mitos">Mitos</a></li>
+    <li><a href="#prevencion">Prevención</a></li>
+    <li><a href="#talleres">Talleres</a></li>
+    <li><a href="#meditacion">Bienestar</a></li>
+    <li><a href="#crisis">Líneas de crisis</a></li>
+    <li><a href="#cuidadores">Cuidadores</a></li>
+    <li><a href="#recursos" class="nav-cta">Pruebas</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">✦ Psicología · Envejecimiento · Bienestar</span>
+    <h1>Madurar es también un <em>arte</em> <strong>de vivir</strong></h1>
+    <p class="hero-sub">Recursos académicos, clínicos y holísticos para estudiantes, profesionales y cuidadores que acompañan el envejecimiento desde una mirada integral, basada en evidencia y arraigada en nuestra región.</p>
+    <div class="hero-btns">
+      <a href="#politicas" class="btn-prim">Explorar políticas</a>
+      <a href="#crisis" class="btn-sec">Líneas de crisis</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">6,8M</div><div class="lab">adultos mayores<br>en Colombia</div></div>
+      <div class="hero-stat"><div class="num">14%</div><div class="lab">de colombianos<br>tiene +60 años</div></div>
+      <div class="hero-stat"><div class="num">2050</div><div class="lab">serán el 23%<br>de la población</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hv-card oscuro">
+      <div class="label">Envejecimiento activo · OMS 2002</div>
+      <div class="val">Salud · Participación · Seguridad</div>
+      <div class="desc">Tres pilares del marco internacional de referencia</div>
+    </div>
+    <div class="hv-card">
+      <div class="label">Este sitio aborda</div>
+      <div class="hv-tag-row">
+        <span class="hv-tag">Políticas públicas</span><span class="hv-tag">Región Caribe</span>
+        <span class="hv-tag">Cognición</span><span class="hv-tag">Demencias</span>
+        <span class="hv-tag">Prevención</span><span class="hv-tag">Talleres</span>
+        <span class="hv-tag">Meditación</span><span class="hv-tag">Cuidadores</span>
+      </div>
+    </div>
+    <div class="hv-card">
+      <div class="label">Línea de crisis nacional</div>
+      <div class="val">106 · 123 · 141</div>
+      <div class="desc">Atención gratuita 24 horas para adultos mayores en crisis</div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIENCIA -->
+<section class="audiencia">
+  <p class="sec-label">¿Para quién es MadurArte?</p>
+  <h2 class="sec-title">Un recurso para todos los que acompañan el envejecimiento</h2>
+  <div class="divider"></div>
+  <div class="aud-grid">
+    <div class="aud-card"><div class="aud-icon">🎓</div><h3>Estudiantes</h3><p>Bases teóricas, políticas públicas, escalas y bibliografía anotada para trabajos académicos y prácticas profesionales.</p></div>
+    <div class="aud-card"><div class="aud-icon">🩺</div><h3>Profesionales</h3><p>Instrumentos validados, guías de intervención y síntesis de evidencia para la práctica clínica y comunitaria.</p></div>
+    <div class="aud-card"><div class="aud-icon">🤝</div><h3>Cuidadores</h3><p>Información accesible sobre síndrome del cuidador, autocuidado y estrategias concretas para cuidar sin descuidarse.</p></div>
+    <div class="aud-card"><div class="aud-icon">👴</div><h3>Adultos mayores y familias</h3><p>Talleres, prácticas de bienestar y guías en lenguaje claro para entender el envejecimiento.</p></div>
+  </div>
+</section>
+
+<!-- POLÍTICAS -->
+<section class="politicas" id="politicas">
+  <p class="sec-label">Marco normativo</p>
+  <h2 class="sec-title">Políticas de envejecimiento: del mundo a Colombia</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">Recorrido por los principales hitos normativos, desde los acuerdos internacionales hasta la legislación colombiana vigente.</p>
+  <div class="pol-section">
+    <div class="pol-section-title"><span class="pol-badge badge-int">Internacional</span>Marcos globales de referencia</div>
+    <div class="pol-cards">
+      <div class="pol-card azul-b">
+        <div class="pol-año">1982</div>
+        <h4>Plan de Acción de Viena</h4>
+        <p>Primera Asamblea Mundial sobre el Envejecimiento. 62 puntos de acción sobre salud, nutrición, vivienda, empleo y seguridad de ingresos.</p>
+        <a href="https://www.un.org/es/events/pastevents/ageing_assembly2/" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Ver en ONU →</a>
+      </div>
+      <div class="pol-card azul-b">
+        <div class="pol-año">2002</div>
+        <h4>Plan de Acción de Madrid (MIPAA)</h4>
+        <p>Segunda Asamblea Mundial. Tres ejes: personas mayores y desarrollo, salud y bienestar en la vejez, y entornos propicios y favorables.</p>
+        <a href="https://www.un.org/esa/socdev/documents/ageing/MIPAA/political-declaration-sp.pdf" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Leer documento completo →</a>
+      </div>
+      <div class="pol-card azul-b">
+        <div class="pol-año">2002</div>
+        <h4>Envejecimiento Activo · OMS</h4>
+        <p>Marco normativo con tres pilares: salud, participación y seguridad. Base conceptual de la mayoría de políticas nacionales.</p>
+        <a href="https://apps.who.int/gb/ebwha/pdf_files/eb115/b115_29-sp.pdf" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Ver marco OMS →</a>
+      </div>
+      <div class="pol-card azul-b">
+        <div class="pol-año">2015–2030</div>
+        <h4>Agenda 2030 · ODS y CEPAL</h4>
+        <p>Los ODS integran el envejecimiento en múltiples metas. La CEPAL exige políticas que cuestionen estereotipos y reflejen la heterogeneidad de la vejez.</p>
+        <a href="https://www.cepal.org/es/notas/cuarto-examen-evaluacion-la-aplicacion-plan-accion-internacional-madrid-envejecimiento" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Ver informe CEPAL →</a>
+      </div>
+    </div>
+  </div>
+  <div class="pol-sep"></div>
+  <div class="pol-section">
+    <div class="pol-section-title"><span class="pol-badge badge-lat">América Latina</span>Instrumentos regionales</div>
+    <div class="pol-cards">
+      <div class="pol-card">
+        <div class="pol-año">1988</div>
+        <h4>Protocolo de San Salvador</h4>
+        <p>Único instrumento vinculante para A.L. en materia de derechos de personas mayores: derechos económicos, sociales y culturales.</p>
+        <a href="https://www.oas.org/juridico/spanish/tratados/a-52.html" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Ver protocolo OEA →</a>
+      </div>
+      <div class="pol-card">
+        <div class="pol-año">2015</div>
+        <h4>Convención Interamericana · OEA</h4>
+        <p>Primer tratado internacional específico sobre derechos de personas mayores en América. Reconoce dignidad, autonomía e independencia.</p>
+        <a href="https://www.oas.org/es/sla/ddi/tratados_multilaterales_interamericanos_A-70_derechos_humanos_personas_mayores.asp" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Ver Convención OEA →</a>
+      </div>
+      <div class="pol-card">
+        <div class="pol-año">2003</div>
+        <h4>Estrategia Regional CEPAL</h4>
+        <p>Adaptación del Plan de Madrid al contexto latinoamericano, con énfasis en la desigualdad y el envejecimiento acelerado de la región.</p>
+        <a href="https://repositorio.cepal.org/handle/11362/22453" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Ver estrategia CEPAL →</a>
+      </div>
+    </div>
+  </div>
+  <div class="pol-sep"></div>
+  <div class="pol-section">
+    <div class="pol-section-title"><span class="pol-badge badge-col">Colombia</span>Legislación y política nacional</div>
+    <div class="pol-cards">
+      <div class="pol-card tierra">
+        <div class="pol-año">Art. 46 · C.P. 1991</div>
+        <h4>Constitución Política</h4>
+        <p>Base constitucional de toda normativa sobre vejez. El Estado y la sociedad deben garantizar protección y asistencia a personas de la tercera edad.</p>
+        <a href="https://www.constitucioncolombia.com/titulo-2/capitulo-2/articulo-46" target="_blank" class="link-btn tierra" style="font-size:11.5px;padding:6px 12px">Ver artículo 46 →</a>
+      </div>
+      <div class="pol-card tierra">
+        <div class="pol-año">2008</div>
+        <h4>Ley 1251 de 2008</h4>
+        <p>Protege, promueve y defiende los derechos de los adultos mayores. Crea la Política Nacional de Envejecimiento y el Sistema SULA.</p>
+        <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=33964" target="_blank" class="link-btn tierra" style="font-size:11.5px;padding:6px 12px">Ver ley completa →</a>
+      </div>
+      <div class="pol-card tierra">
+        <div class="pol-año">2015–2024</div>
+        <h4>Política Colombiana de Envejecimiento y Vejez</h4>
+        <p>Marco de acción del Minsalud: dignidad, protección social integral y envejecimiento activo con perspectiva de género.</p>
+        <a href="https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/PS/Pol%C3%ADtica-colombiana-envejecimiento-humano-vejez-2015-2024.pdf" target="_blank" class="link-btn tierra" style="font-size:11.5px;padding:6px 12px">Descargar política →</a>
+      </div>
+      <div class="pol-card tierra">
+        <div class="pol-año">2008–hoy</div>
+        <h4>Programa Colombia Mayor</h4>
+        <p>Subsidio económico para adultos mayores en pobreza extrema. Pasó de 486.211 beneficiarios en 2008 a más de 1,5 millones en la actualidad.</p>
+        <a href="https://prosperidadsocial.gov.co/colombia-mayor/" target="_blank" class="link-btn tierra" style="font-size:11.5px;padding:6px 12px">Ver programa oficial →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTUDIOS CARIBE -->
+<section class="estudios" id="estudios">
+  <p class="sec-label">Investigación local</p>
+  <h2 class="sec-title">Estudios sobre envejecimiento en la Región Caribe</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">Evidencia científica generada en nuestra región. Estos estudios reflejan la realidad del Caribe colombiano y son referencia clave para la práctica profesional local.</p>
+  <div class="estudios-grid">
+    <div class="est-card">
+      <span class="est-tag">Barranquilla · Cualitativo</span>
+      <h4>Percepción del envejecimiento y bienestar — Hogar San Camilo</h4>
+      <p>40 adultos mayores de Barranquilla. Reveló que los participantes no se consideran "viejos" y que la espiritualidad y las relaciones familiares son factores protectores clave del bienestar.</p>
+      <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=10517377" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Leer estudio →</a>
+      <div class="est-meta" style="margin-top:.6rem">Dialnet · Barranquilla, Colombia</div>
+    </div>
+    <div class="est-card">
+      <span class="est-tag">Caribe colombiano · Cuantitativo</span>
+      <h4>Calidad de vida y salud autopercibida en adultos mayores del Caribe</h4>
+      <p>365 adultos mayores en instituciones de salud del Caribe colombiano. Baja percepción de calidad de vida global, pero autopercepción positiva de la salud. Evidencia la necesidad de abordar dimensiones subjetivas.</p>
+      <a href="https://www.redalyc.org/journal/817/81775201004/" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Leer estudio →</a>
+      <div class="est-meta" style="margin-top:.6rem">Redalyc · Caribe colombiano</div>
+    </div>
+    <div class="est-card">
+      <span class="est-tag">Barranquilla · Institucionalización</span>
+      <h4>Percepciones sobre institucionalización del adulto mayor en Barranquilla</h4>
+      <p>Documenta el surgimiento del "cuidado subrogado" cuando familias en el exterior organizan la institucionalización de sus mayores. Reflexiona sobre los cambios en el tejido social urbano.</p>
+      <a href="https://www.redalyc.org/journal/6732/673278576012/html/" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Leer estudio →</a>
+      <div class="est-meta" style="margin-top:.6rem">Redalyc · Barranquilla</div>
+    </div>
+    <div class="est-card">
+      <span class="est-tag">Barranquilla · Nutrición</span>
+      <h4>Nutrición y acceso a alimentos — Centros de Vida de Barranquilla</h4>
+      <p>Universidad del Atlántico. Documenta la vulnerabilidad nutricional de adultos mayores del Programa Colombia Mayor en Barranquilla, ligada al acceso económico y cambios fisiológicos.</p>
+      <a href="http://investigaciones.uniatlantico.edu.co/omp/index.php/catalog/catalog/book/107" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Ver publicación →</a>
+      <div class="est-meta" style="margin-top:.6rem">Universidad del Atlántico · 2020</div>
+    </div>
+    <div class="est-card">
+      <span class="est-tag">Colombia · Epidemiológico</span>
+      <h4>Envejecimiento y desigualdades en mortalidad del adulto mayor</h4>
+      <p>Analiza diferencias regionales en esperanza de vida entre ciudades como Barranquilla, Cali y Medellín. Propone el OEV y ODES como plataformas para cerrar la brecha entre evidencia y política.</p>
+      <a href="http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0120-386X2017000300369" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Leer en Scielo →</a>
+      <div class="est-meta" style="margin-top:.6rem">Scielo Colombia · Perspectiva regional</div>
+    </div>
+    <div class="est-card">
+      <span class="est-tag">A.L. y Caribe · Proyección</span>
+      <h4>Proyecciones demográficas 2030–2060 para A.L. y el Caribe</h4>
+      <p>Para 2030, A.L. y el Caribe tendrán 121 millones de adultos mayores (17% de la población). Para 2060 serán 234 millones. El Atlántico es uno de los 5 departamentos con mayor presencia de adultos mayores del país.</p>
+      <a href="https://www.cepal.org/es/notas/cuarto-examen-evaluacion-la-aplicacion-plan-accion-internacional-madrid-envejecimiento" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px">Ver datos CEPAL →</a>
+      <div class="est-meta" style="margin-top:.6rem">CEPAL · Proyecciones regionales</div>
+    </div>
+  </div>
+</section>
+
+<!-- CIFRAS SALDARRIAGA -->
+<section class="saldarriaga" id="saldarriaga">
+  <p class="sec-label">Datos · Fundación Saldarriaga Concha</p>
+  <h2 class="sec-title">Colombia en cifras: el país que envejece</h2>
+  <div class="divider" style="background:rgba(168,197,160,.4)"></div>
+  <p class="sec-desc">Datos de <em>Misión Colombia Envejece</em> — Fundación Saldarriaga Concha, Fedesarrollo, PROESA y DANE (2023). El estudio más completo sobre envejecimiento en Colombia.</p>
+  <div class="cifras-grid">
+    <div class="cifra-card"><div class="cifra-num">6,8M</div><div class="cifra-desc">personas mayores de 60 años en Colombia (13,5% de la población)</div><div class="cifra-fuente">DANE · Proyección 2020</div></div>
+    <div class="cifra-card"><div class="cifra-num">14 de 100</div><div class="cifra-desc">colombianos tienen más de 60 años (2022). En 1985 eran solo 7 de cada 100</div><div class="cifra-fuente">Misión Colombia Envejece 2023</div></div>
+    <div class="cifra-card"><div class="cifra-num">23%</div><div class="cifra-desc">de la población colombiana será adulto mayor para 2050 — unos 14,1 millones</div><div class="cifra-fuente">Fundación Saldarriaga Concha</div></div>
+    <div class="cifra-card"><div class="cifra-num">+200%</div><div class="cifra-desc">índice de envejecimiento proyectado para 2060: más de 200 adultos mayores por cada 100 jóvenes</div><div class="cifra-fuente">Misión Colombia Envejece 2023</div></div>
+    <div class="cifra-card"><div class="cifra-num">1 de 4</div><div class="cifra-desc">personas mayores recibe pensión en Colombia. Entre mujeres, solo 1 de cada 7</div><div class="cifra-fuente">Fundación Saldarriaga Concha</div></div>
+    <div class="cifra-card"><div class="cifra-num">46%</div><div class="cifra-desc">de la población anciana en Colombia tiene algún tipo de deterioro cognitivo</div><div class="cifra-fuente">Misión Colombia Envejece 2023</div></div>
+    <div class="cifra-card"><div class="cifra-num">260.000</div><div class="cifra-desc">personas mayores de 60 años padecerían Alzheimer en Colombia hacia 2025</div><div class="cifra-fuente">Universidad Icesi · proyección</div></div>
+    <div class="cifra-card"><div class="cifra-num">Atlántico</div><div class="cifra-desc">es uno de los 5 departamentos con mayor número de personas mayores del país</div><div class="cifra-fuente">Fundación Saldarriaga Concha</div></div>
+  </div>
+  <div style="text-align:center;margin-top:1rem">
+    <a href="https://www.saldarriagaconcha.org/mision-colombia-envejece/" target="_blank" class="link-btn" style="display:inline-flex">Ver informe completo — Misión Colombia Envejece →</a>
+  </div>
+</section>
+
+<!-- PROGRAMAS OFICIALES -->
+<section class="programas" id="programas">
+  <p class="sec-label">Instituciones y programas</p>
+  <h2 class="sec-title">Programas oficiales sobre envejecimiento</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">Gobernación del Atlántico, Ministerio de Salud y Prosperidad Social cuentan con programas específicos para adultos mayores. Cada link lleva directamente a la información oficial del programa.</p>
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="prog-ent prog-ent-gov">Gobernación del Atlántico</div>
+      <h3>Secretaría de Salud — Adulto Mayor</h3>
+      <p>Programas de protección social, Centros de Vida, envejecimiento activo y subsidios para adultos mayores vulnerables en los municipios del Atlántico.</p>
+      <a href="https://www.atlantico.gov.co/index.php/adulto-mayor" target="_blank" class="link-btn">Ir a Secretaría de Salud →</a>
+    </div>
+    <div class="prog-card">
+      <div class="prog-ent prog-ent-min">Ministerio de Salud</div>
+      <h3>Política Colombiana de Envejecimiento y Vejez 2015–2024</h3>
+      <p>Marco de acción nacional: dignidad, protección social integral, envejecimiento activo con perspectiva de género. Incluye lineamientos de salud mental y física.</p>
+      <a href="https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/PS/Pol%C3%ADtica-colombiana-envejecimiento-humano-vejez-2015-2024.pdf" target="_blank" class="link-btn">Ver política Minsalud →</a>
+    </div>
+    <div class="prog-card">
+      <div class="prog-ent prog-ent-min">Ministerio de Salud</div>
+      <h3>Observatorio de Envejecimiento y Vejez (OEV)</h3>
+      <p>Plataforma de datos, estadísticas e investigaciones sobre envejecimiento en Colombia. Referencia para estudiantes, investigadores y profesionales de la salud.</p>
+      <a href="https://www.sispro.gov.co/observatorios/onenvejecimientovejez/Paginas/Observatorio-Nacional-de-Envejecimiento-y-Vejez.aspx" target="_blank" class="link-btn">Acceder al OEV →</a>
+    </div>
+    <div class="prog-card">
+      <div class="prog-ent prog-ent-pros">Prosperidad Social</div>
+      <h3>Colombia Mayor</h3>
+      <p>Subsidio monetario mensual para adultos mayores en pobreza extrema. A 2023 beneficia a más de 1,5 millones de adultos mayores en todo el país.</p>
+      <a href="https://prosperidadsocial.gov.co/colombia-mayor/" target="_blank" class="link-btn">Ver Colombia Mayor →</a>
+    </div>
+    <div class="prog-card">
+      <div class="prog-ent prog-ent-pros">Prosperidad Social</div>
+      <h3>Centros de Vida para Adultos Mayores</h3>
+      <p>Espacios comunitarios: alimentación, actividades físicas, cognitivas, culturales y apoyo psicosocial. Presentes en municipios del Caribe colombiano.</p>
+      <a href="https://barranquilla.gov.co/gestionsocial/centros-de-vida" target="_blank" class="link-btn">Ver Centros de Vida →</a>
+    </div>
+    <div class="prog-card">
+      <div class="prog-ent prog-ent-min">Ministerio de Salud</div>
+      <h3>Salud Mental — Línea 106</h3>
+      <p>Programa nacional de atención telefónica en salud mental. Primeros auxilios psicológicos, orientación y canalización a servicios especializados.</p>
+      <a href="https://www.minsalud.gov.co/salud/publica/salud-mental/Paginas/linea-106.aspx" target="_blank" class="link-btn">Ver programa Salud Mental →</a>
+    </div>
+  </div>
+</section>
+
+<!-- COGNITIVO -->
+<section class="cognitivo" id="cognitivo">
+  <p class="sec-label">Neuropsicología</p>
+  <h2 class="sec-title">Cambios cognitivos: normal vs. señal de alerta</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">No todo olvido es demencia. Esta tabla diferencia los cambios esperados del envejecimiento normal de aquellos que requieren evaluación especializada.</p>
+  <div class="cog-table-wrap">
+    <table class="cog-table">
+      <thead><tr><th class="th-a">Aspecto</th><th class="th-n">✓ Envejecimiento normal</th><th class="th-al">⚠ Señal de alerta</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Memoria</strong></td><td class="normal-t">Olvidar dónde dejó las llaves, pero recordarlo después.</td><td class="alerta-t">Repetir la misma pregunta varias veces en minutos o no recordar eventos recientes importantes. <span class="alerta-pill">Evaluar</span></td></tr>
+        <tr><td><strong>Lenguaje</strong></td><td class="normal-t">Dificultad ocasional para encontrar una palabra específica.</td><td class="alerta-t">No recordar palabras comunes o llamar objetos por nombres incorrectos con frecuencia.</td></tr>
+        <tr><td><strong>Orientación</strong></td><td class="normal-t">Confundir la fecha exacta del día, pero conocer mes y año.</td><td class="alerta-t">Desorientarse en el propio barrio o no reconocer su hogar. <span class="alerta-pill">Evaluar</span></td></tr>
+        <tr><td><strong>Procesamiento</strong></td><td class="normal-t">Necesitar más tiempo para aprender algo nuevo.</td><td class="alerta-t">Incapacidad para resolver problemas cotidianos simples (pagar, seguir instrucciones).</td></tr>
+        <tr><td><strong>Atención</strong></td><td class="normal-t">Mayor dificultad para realizar varias tareas a la vez.</td><td class="alerta-t">No mantener el hilo de una conversación o perderse en una tarea familiar.</td></tr>
+        <tr><td><strong>Personalidad</strong></td><td class="normal-t">Volverse un poco más cauteloso o menos tolerante.</td><td class="alerta-t">Cambios bruscos: desinhibición, apatía marcada o agresividad inusual. <span class="alerta-pill">Evaluar</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="reserva-box">
+    <div>
+      <h3>Reserva cognitiva</h3>
+      <p>Capacidad del cerebro de tolerar cambios relacionados con la edad antes de manifestar síntomas. Se construye durante toda la vida y puede retrasar significativamente la aparición de demencia.</p>
+    </div>
+    <div>
+      <p style="font-size:12px;opacity:.6;margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em">Actividades que la potencian</p>
+      <div class="res-items">
+        <div class="res-item"><div class="dot-g"></div>Educación continua</div>
+        <div class="res-item"><div class="dot-g"></div>Actividad física regular</div>
+        <div class="res-item"><div class="dot-g"></div>Vida social activa</div>
+        <div class="res-item"><div class="dot-g"></div>Lectura y escritura</div>
+        <div class="res-item"><div class="dot-g"></div>Música e idiomas</div>
+        <div class="res-item"><div class="dot-g"></div>Juegos de estrategia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMENCIAS -->
+<section class="demencias" id="demencias">
+  <p class="sec-label">Neuropsicología clínica</p>
+  <h2 class="sec-title">Tipos de demencia y trastornos del envejecimiento</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">La demencia no es una sola enfermedad. Conocer sus tipos y otros trastornos frecuentes en la vejez es clave para el diagnóstico, la intervención y el acompañamiento.</p>
+  <div class="dem-grid">
+    <div class="dem-card"><span class="dem-tag dem-t1">Demencia más frecuente</span><h3>Enfermedad de Alzheimer</h3><p>Representa el 60–80% de los casos. Deterioro progresivo de la memoria, el lenguaje y las funciones ejecutivas. En Colombia, se estima que para 2025 la padecerán 260.000 personas mayores de 60 años.</p><div class="dem-sintomas"><div class="dem-sintoma"><span class="dem-dot">▸</span>Pérdida de memoria reciente que afecta la vida diaria</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Dificultad para planificar y resolver problemas</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Desorientación en tiempo y lugar</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Cambios de personalidad y humor</div></div></div>
+    <div class="dem-card"><span class="dem-tag dem-t2">Segunda más frecuente</span><h3>Demencia vascular</h3><p>Causada por accidentes cerebrovasculares o enfermedad de pequeños vasos. El deterioro puede ser escalonado. El control de la hipertensión y diabetes es clave en la prevención.</p><div class="dem-sintomas"><div class="dem-sintoma"><span class="dem-dot">▸</span>Problemas de atención y velocidad de pensamiento</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Dificultades motoras y de equilibrio</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Cambios bruscos en el estado de ánimo</div></div></div>
+    <div class="dem-card"><span class="dem-tag dem-t3">Con cuerpos de Lewy</span><h3>Demencia por Cuerpos de Lewy</h3><p>Fluctuaciones cognitivas, alucinaciones visuales vívidas y síntomas motores similares al Parkinson. Muchos antipsicóticos son contraindicados.</p><div class="dem-sintomas"><div class="dem-sintoma"><span class="dem-dot">▸</span>Alucinaciones visuales detalladas y recurrentes</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Fluctuaciones marcadas en la lucidez</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Trastorno del sueño REM (actúan los sueños)</div></div></div>
+    <div class="dem-card"><span class="dem-tag dem-t4">Frontal y temporal</span><h3>Demencia Frontotemporal (DFT)</h3><p>Afecta principalmente lóbulos frontal y temporal. Predominan los cambios de personalidad y problemas de lenguaje. Suele presentarse antes de los 65 años.</p><div class="dem-sintomas"><div class="dem-sintoma"><span class="dem-dot">▸</span>Desinhibición social y pérdida de empatía</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Conductas repetitivas y compulsivas</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Dificultades graves del lenguaje (afasia)</div></div></div>
+    <div class="dem-card"><span class="dem-tag dem-t5">Estadio previo</span><h3>Deterioro Cognitivo Leve (DCL)</h3><p>Estado intermedio entre envejecimiento normal y demencia. La persona mantiene su autonomía funcional. Ventana de intervención clave. No siempre evoluciona a demencia.</p><div class="dem-sintomas"><div class="dem-sintoma"><span class="dem-dot">▸</span>Olvidos más frecuentes de lo esperado para la edad</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Dificultad con tareas complejas (finanzas, planificación)</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Autonomía cotidiana preservada</div></div></div>
+    <div class="dem-card"><span class="dem-tag dem-t6">Trastorno del ánimo</span><h3>Depresión en la vejez</h3><p>Más subdiagnosticada que en jóvenes. Se presenta de forma atípica: más quejas somáticas que tristeza verbal. La "pseudodemencia depresiva" puede confundirse con deterioro cognitivo.</p><div class="dem-sintomas"><div class="dem-sintoma"><span class="dem-dot">▸</span>Anhedonia (pérdida del placer en actividades)</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Quejas somáticas sin causa médica clara</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Enlentecimiento psicomotor y retraimiento</div></div></div>
+    <div class="dem-card"><span class="dem-tag dem-t7">Trastorno ansioso</span><h3>Ansiedad en el envejecimiento</h3><p>Frecuente y coexistente con la depresión. Puede manifestarse como hipocondría, fobia a caídas o ansiedad generalizada. Suele estar infradiagnosticada.</p><div class="dem-sintomas"><div class="dem-sintoma"><span class="dem-dot">▸</span>Preocupación excesiva y difícil de controlar</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Miedo intenso a caídas, enfermedades o soledad</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Síntomas somáticos: tensión, insomnio, fatiga</div></div></div>
+    <div class="dem-card"><span class="dem-tag dem-t8">Síndrome geriátrico</span><h3>Delirium (confusional agudo)</h3><p>Alteración aguda y fluctuante de la conciencia. Frecuente en hospitalización, infecciones o deshidratación. Es una emergencia médica y no debe confundirse con demencia.</p><div class="dem-sintomas"><div class="dem-sintoma"><span class="dem-dot">▸</span>Inicio súbito y fluctuación durante el día</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Desorientación, agitación o somnolencia extrema</div><div class="dem-sintoma"><span class="dem-dot">▸</span>Siempre hay una causa médica subyacente</div></div></div>
+  </div>
+</section>
+
+<!-- SALUD MENTAL -->
+<section class="salud" id="salud">
+  <p class="sec-label">Clínica</p>
+  <h2 class="sec-title">Salud mental en la vejez</h2>
+  <div class="divider"></div>
+  <div class="salud-grid">
+    <div class="salud-card"><span class="s-tag s-dep">Estado de ánimo</span><h3>Depresión en adultos mayores</h3><p>Atípica en su presentación: más quejas somáticas y menos tristeza verbal. Factores de riesgo: pérdidas múltiples, dolor crónico, aislamiento, polimedicación.</p><div class="scale-box"><p>Detección: <span class="scale-name">GDS-15</span> — 15 ítems sí/no, validada en español, 5 minutos de aplicación.</p></div></div>
+    <div class="salud-card"><span class="s-tag s-duel">Pérdidas y adaptación</span><h3>Duelo y grandes pérdidas</h3><p>La vejez concentra pérdidas simultáneas: cónyuge, amigos, roles, salud. Duelo normal (mejora en meses) vs. duelo prolongado (interferencia funcional mayor a 12 meses).</p><div class="scale-box"><p>Instrumento: <span class="scale-name">Inventario de Duelo Complicado (IDC)</span> — 19 ítems para duelo prolongado.</p></div></div>
+    <div class="salud-card"><span class="s-tag s-ter">Intervenciones</span><h3>Terapias con evidencia</h3><p>Las intervenciones psicológicas son igualmente eficaces en adultos mayores cuando se adaptan al contexto y ritmo del grupo.</p><div class="scale-box"><p style="margin-bottom:6px"><span class="scale-name">Reminiscencia</span> — revisión de vida, integración de experiencias.<br><span class="scale-name">Validación (Feil)</span> — acompaña la emoción sin confrontar la realidad.<br><span class="scale-name">Activación conductual</span> — actividades placenteras y con significado.<br><span class="scale-name">Mindfulness adaptado</span> — sesiones breves, enfocadas en el presente.</p></div></div>
+  </div>
+</section>
+
+<!-- MITOS -->
+<section class="mitos" id="mitos">
+  <p class="sec-label">Desmitificando la vejez</p>
+  <h2 class="sec-title">Mitos vs. realidades</h2>
+  <div class="divider" style="background:rgba(168,197,160,.4)"></div>
+  <p class="sec-desc">Haz clic en cada tarjeta para descubrir la realidad detrás del mito más extendido sobre el envejecimiento.</p>
+  <div class="mitos-grid">
+    <div class="mito-card" onclick="this.classList.toggle('flipped')"><div class="front"><div><div class="m-label">Mito</div><div class="m-text">"Los adultos mayores no pueden aprender cosas nuevas"</div></div><div class="m-hint">Clic para ver la realidad →</div></div><div class="back"><div><div class="r-label">Realidad</div><div class="r-text">El cerebro mantiene plasticidad neuronal toda la vida. Los mayores aprenden diferente — más lento pero igual de efectivo — y se benefician de la experiencia acumulada.</div></div><div class="r-hint">← Volver</div></div></div>
+    <div class="mito-card" onclick="this.classList.toggle('flipped')"><div class="front"><div><div class="m-label">Mito</div><div class="m-text">"La depresión es algo normal y esperable en la vejez"</div></div><div class="m-hint">Clic para ver la realidad →</div></div><div class="back"><div><div class="r-label">Realidad</div><div class="r-text">La depresión no es inevitable. Es un trastorno tratable. Normalizarla lleva a subdiagnóstico y sufrimiento evitable.</div></div><div class="r-hint">← Volver</div></div></div>
+    <div class="mito-card" onclick="this.classList.toggle('flipped')"><div class="front"><div><div class="m-label">Mito</div><div class="m-text">"Perder memoria siempre es el inicio de Alzheimer"</div></div><div class="m-hint">Clic para ver la realidad →</div></div><div class="back"><div><div class="r-label">Realidad</div><div class="r-text">Los olvidos ocasionales son normales. El Alzheimer implica un patrón específico de deterioro progresivo que afecta la autonomía.</div></div><div class="r-hint">← Volver</div></div></div>
+    <div class="mito-card" onclick="this.classList.toggle('flipped')"><div class="front"><div><div class="m-label">Mito</div><div class="m-text">"La sexualidad termina con la llegada de la vejez"</div></div><div class="m-hint">Clic para ver la realidad →</div></div><div class="back"><div><div class="r-label">Realidad</div><div class="r-text">El deseo y la intimidad pueden mantenerse en edades avanzadas. Cambia la forma, no la necesidad de afecto y conexión.</div></div><div class="r-hint">← Volver</div></div></div>
+    <div class="mito-card" onclick="this.classList.toggle('flipped')"><div class="front"><div><div class="m-label">Mito</div><div class="m-text">"Todos los adultos mayores son iguales"</div></div><div class="m-hint">Clic para ver la realidad →</div></div><div class="back"><div><div class="r-label">Realidad</div><div class="r-text">La vejez es el período de mayor heterogeneidad individual. La diversidad aumenta, no disminuye, con la edad.</div></div><div class="r-hint">← Volver</div></div></div>
+    <div class="mito-card" onclick="this.classList.toggle('flipped')"><div class="front"><div><div class="m-label">Mito</div><div class="m-text">"El aislamiento social es inevitable en la vejez"</div></div><div class="m-hint">Clic para ver la realidad →</div></div><div class="back"><div><div class="r-label">Realidad</div><div class="r-text">La soledad es un factor de riesgo modificable. Redes de apoyo activas y participación comunitaria tienen efectos protectores contrastados.</div></div><div class="r-hint">← Volver</div></div></div>
+  </div>
+</section>
+
+<!-- PREVENCIÓN -->
+<section class="prevencion" id="prevencion">
+  <p class="sec-label">Acción temprana</p>
+  <h2 class="sec-title">Prevención: envejecer bien empieza antes de la vejez</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">Prevenir en el envejecimiento no es solo evitar enfermedades; es construir recursos físicos, psicológicos y sociales para un envejecimiento digno y activo.</p>
+  <div class="prev-grid">
+    <div class="prev-card"><div class="prev-icon">🧠</div><h3>Prevención del deterioro cognitivo</h3><p>Intervenciones que fortalecen la reserva cognitiva antes y durante la vejez.</p><div class="p-items"><div class="p-item"><span class="check-v">✓</span>Estimulación cognitiva multidominio (memoria, atención, funciones ejecutivas)</div><div class="p-item"><span class="check-v">✓</span>Control de factores de riesgo cardiovascular (hipertensión, diabetes)</div><div class="p-item"><span class="check-v">✓</span>Actividad física aeróbica regular (mínimo 150 min/semana)</div><div class="p-item"><span class="check-v">✓</span>Participación en actividades con propósito y significado</div></div></div>
+    <div class="prev-card"><div class="prev-icon">💚</div><h3>Prevención de la depresión y ansiedad</h3><p>Estrategias para mantener el bienestar emocional en la transición a la vejez.</p><div class="p-items"><div class="p-item"><span class="check-v">✓</span>Preparación psicológica para la jubilación (resignificación de roles)</div><div class="p-item"><span class="check-v">✓</span>Mantenimiento de redes sociales activas y vínculos afectivos</div><div class="p-item"><span class="check-v">✓</span>Psicoeducación sobre cambios normales del envejecimiento</div><div class="p-item"><span class="check-v">✓</span>Identificación temprana de señales de alerta emocional</div></div></div>
+    <div class="prev-card"><div class="prev-icon">🏃</div><h3>Prevención de la dependencia funcional</h3><p>Mantener la autonomía física como base del bienestar integral.</p><div class="p-items"><div class="p-item"><span class="check-v">✓</span>Ejercicios de fuerza y equilibrio para prevenir caídas</div><div class="p-item"><span class="check-v">✓</span>Evaluación geriátrica integral periódica</div><div class="p-item"><span class="check-v">✓</span>Adaptaciones del entorno doméstico (iluminación, barandas)</div><div class="p-item"><span class="check-v">✓</span>Nutrición adecuada con atención a proteínas y calcio</div></div></div>
+    <div class="prev-card"><div class="prev-icon">🤲</div><h3>Prevención del aislamiento social</h3><p>La soledad es tan dañina para la salud como fumar 15 cigarrillos al día (OMS).</p><div class="p-items"><div class="p-item"><span class="check-v">✓</span>Grupos comunitarios, voluntariado y participación cívica</div><div class="p-item"><span class="check-v">✓</span>Programas intergeneracionales que conecten jóvenes y mayores</div><div class="p-item"><span class="check-v">✓</span>Alfabetización digital para comunicación con seres queridos</div><div class="p-item"><span class="check-v">✓</span>Centros de Vida y espacios de encuentro en el barrio</div></div></div>
+  </div>
+</section>
+
+<!-- TALLERES -->
+<section class="talleres" id="talleres">
+  <p class="sec-label">Actividades prácticas</p>
+  <h2 class="sec-title">Talleres para adultos mayores</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">Propuestas de talleres estructurados para implementar en Centros de Vida, consultorios e instituciones. Adaptables al contexto del Caribe colombiano.</p>
+  <div class="talleres-grid">
+    <div class="taller-card"><span class="t-nivel t-n1">Cognitivo</span><h3>Taller de reminiscencia: "El hilo de mi vida"</h3><p>Revisión guiada de la historia de vida mediante fotos, canciones y objetos personales. Fortalece la identidad y mejora el bienestar emocional.</p><div class="taller-meta"><span class="t-meta-item">⏱ 6–8 sesiones</span><span class="t-meta-item">👥 8–12 personas</span><span class="t-meta-item">🎯 Memoria y bienestar</span></div></div>
+    <div class="taller-card"><span class="t-nivel t-n1">Cognitivo</span><h3>Gimnasia mental: "Activa tu mente"</h3><p>Estimulación cognitiva multidominio: juegos de memoria, atención, fluidez verbal, cálculo y funciones ejecutivas. Lúdico y accesible a distintos niveles educativos.</p><div class="taller-meta"><span class="t-meta-item">⏱ 12 sesiones</span><span class="t-meta-item">👥 6–15 personas</span><span class="t-meta-item">🎯 Reserva cognitiva</span></div></div>
+    <div class="taller-card"><span class="t-nivel t-n2">Emocional</span><h3>Taller de duelo y pérdidas: "Cerrar ciclos"</h3><p>Acompañamiento grupal para personas que atraviesan duelos. Incluye expresión emocional, técnicas de afrontamiento y resignificación.</p><div class="taller-meta"><span class="t-meta-item">⏱ 8 sesiones</span><span class="t-meta-item">👥 6–10 personas</span><span class="t-meta-item">🎯 Duelo y afrontamiento</span></div></div>
+    <div class="taller-card"><span class="t-nivel t-n2">Emocional</span><h3>Proyecto de vida: "Mis próximos capítulos"</h3><p>Construcción de proyecto de vida adaptado a la vejez. Identificación de fortalezas, valores, deseos y recursos para proyectarse con sentido y esperanza.</p><div class="taller-meta"><span class="t-meta-item">⏱ 6 sesiones</span><span class="t-meta-item">👥 8–15 personas</span><span class="t-meta-item">🎯 Identidad y sentido</span></div></div>
+    <div class="taller-card"><span class="t-nivel t-n3">Creativo</span><h3>Arte-terapia: "Mis manos cuentan"</h3><p>Expresión a través de pintura, collage, arcilla y escritura creativa. Facilita la expresión emocional y genera encuentro comunitario donde la experiencia es el mayor recurso.</p><div class="taller-meta"><span class="t-meta-item">⏱ 8–10 sesiones</span><span class="t-meta-item">👥 8–14 personas</span><span class="t-meta-item">🎯 Expresión y autoestima</span></div></div>
+    <div class="taller-card"><span class="t-nivel t-n3">Comunitario</span><h3>Intergeneracional: "Saberes que no se jubilan"</h3><p>Encuentros entre adultos mayores y jóvenes donde los mayores comparten saberes, oficios y memorias. Reduce la brecha generacional y combate el aislamiento.</p><div class="taller-meta"><span class="t-meta-item">⏱ 4–6 sesiones</span><span class="t-meta-item">👥 Grupos mixtos</span><span class="t-meta-item">🎯 Rol social y pertenencia</span></div></div>
+  </div>
+</section>
+
+<!-- MEDITACIÓN -->
+<section class="meditacion" id="meditacion">
+  <p class="sec-label">Bienestar integral</p>
+  <h2 class="sec-title">Prácticas holísticas y de meditación</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">El cuidado en la vejez va más allá de lo clínico. Estas prácticas adaptadas integran mente, cuerpo y espiritualidad.</p>
+  <div class="med-grid">
+    <div class="med-card"><div class="med-icon">🌬️</div><h3>Respiración consciente</h3><p>Respiración diafragmática adaptada. Reduce el estrés, mejora la oxigenación. Practicable sentado o acostado.</p><div class="med-steps"><div class="med-step"><span class="step-n">1.</span>Siéntate cómodamente, manos sobre el abdomen</div><div class="med-step"><span class="step-n">2.</span>Inhala contando hasta 4 por la nariz</div><div class="med-step"><span class="step-n">3.</span>Sostén 2 segundos, exhala lentamente por la boca</div><div class="med-step"><span class="step-n">4.</span>Repite 5–10 veces, dos veces al día</div></div></div>
+    <div class="med-card"><div class="med-icon">🧘</div><h3>Mindfulness adaptado</h3><p>Meditación de atención plena en sesiones de 10–15 min. Reduce ansiedad y mejora la calidad del sueño en adultos mayores.</p><div class="med-steps"><div class="med-step"><span class="step-n">1.</span>Sesiones de 10–15 min, mismo horario cada día</div><div class="med-step"><span class="step-n">2.</span>Enfoque en sensaciones presentes: sonidos, temperatura, peso del cuerpo</div><div class="med-step"><span class="step-n">3.</span>Sin juzgar los pensamientos; solo observarlos pasar</div></div></div>
+    <div class="med-card"><div class="med-icon">🚶</div><h3>Caminata consciente</h3><p>Integra movimiento físico y atención plena. Combina beneficios físicos, cognitivos y espirituales en un solo ejercicio accesible.</p><div class="med-steps"><div class="med-step"><span class="step-n">1.</span>Camina más lento de lo habitual</div><div class="med-step"><span class="step-n">2.</span>Presta atención al contacto del pie con el suelo</div><div class="med-step"><span class="step-n">3.</span>Observa lo que te rodea: colores, texturas, sonidos</div></div></div>
+    <div class="med-card"><div class="med-icon">🌿</div><h3>Aromaterapia y naturaleza</h3><p>Uso de aromas naturales y contacto con espacios verdes. Evidencia de reducción del estrés y mejora del ánimo en adultos mayores.</p><div class="med-steps"><div class="med-step"><span class="step-n">·</span>Jardinería terapéutica como práctica de mindfulness</div><div class="med-step"><span class="step-n">·</span>Baños de bosque: 20 min en espacios naturales</div><div class="med-step"><span class="step-n">·</span>Infusiones conscientes: preparar y saborear con atención plena</div></div></div>
+    <div class="med-card"><div class="med-icon">🙏</div><h3>Espiritualidad y sentido de vida</h3><p>En el Caribe colombiano, la espiritualidad es un factor protector documentado en estudios de Barranquilla. No se limita a la religión formal.</p><div class="med-steps"><div class="med-step"><span class="step-n">·</span>Diario de gratitud: tres cosas por las que agradecer cada día</div><div class="med-step"><span class="step-n">·</span>Rituales personales: música, oración, meditación</div><div class="med-step"><span class="step-n">·</span>Conversaciones de sentido: ¿qué ha dado valor a mi vida?</div></div></div>
+    <div class="med-card"><div class="med-icon">💃</div><h3>Movimiento expresivo y danza</h3><p>Danzaterapia adaptada. En el Caribe colombiano, la cumbia y el porro tienen valor identitario y terapéutico especial.</p><div class="med-steps"><div class="med-step"><span class="step-n">·</span>Sesiones grupales de 30 min con música del contexto cultural</div><div class="med-step"><span class="step-n">·</span>Movimientos adaptados: sentados si es necesario</div><div class="med-step"><span class="step-n">·</span>Énfasis en el disfrute y la expresión, no en la técnica</div></div></div>
+  </div>
+</section>
+
+<!-- LÍNEAS DE CRISIS -->
+<section class="crisis" id="crisis">
+  <p class="sec-label">Atención en emergencia</p>
+  <h2 class="sec-title">Líneas de crisis: ¿a quién llamar?</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">Si un adulto mayor está en crisis emocional, estas entidades nacionales oficiales brindan atención gratuita. Cada link lleva directamente a la descripción oficial del servicio.</p>
+  <div class="crisis-grid">
+    <div class="crisis-card">
+      <h3>Línea 106 — Salud Mental</h3>
+      <div class="crisis-num">106</div>
+      <p>Ministerio de Salud y Protección Social. Teleorientación en salud mental, primeros auxilios psicológicos e intervención en crisis. Cobertura nacional excepto ciudades con línea 106 local.</p>
+      <span class="crisis-horario">📞 24 horas · 7 días · Gratuita</span><br>
+      <a href="https://www.minsalud.gov.co/salud/publica/salud-mental/Paginas/linea-106.aspx" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;margin-top:.75rem">Ver descripción oficial Línea 106 →</a>
+    </div>
+    <div class="crisis-card">
+      <h3>Línea 123 — Emergencias</h3>
+      <div class="crisis-num">123</div>
+      <p>Policía Nacional. Para riesgo vital inmediato, conducta suicida activa o situación que requiere respuesta de Policía, Bomberos o ambulancia. Activa equipos interdisciplinarios de atención prehospitalaria en salud mental.</p>
+      <span class="crisis-horario">📞 24 horas · 7 días · Gratuita</span><br>
+      <a href="https://www1.funcionpublica.gov.co/preguntas-frecuentes/-/asset_publisher/sqxafjubsrEu/content/linea-unica-de-emergencias-nacional-123/28585938" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;margin-top:.75rem">Ver descripción oficial Línea 123 →</a>
+    </div>
+    <div class="crisis-card">
+      <h3>Línea 141 — ICBF</h3>
+      <div class="crisis-num">141</div>
+      <p>Instituto Colombiano de Bienestar Familiar. Para adultos mayores en situación de vulneración de derechos, abandono o maltrato. Atiende psicólogos, abogados y trabajadores sociales. Canaliza a servicios de protección.</p>
+      <span class="crisis-horario">📞 24 horas · 7 días · Gratuita</span><br>
+      <a href="https://www.icbf.gov.co/noticias/linea-141" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;margin-top:.75rem">Ver descripción oficial Línea 141 →</a>
+    </div>
+    <div class="crisis-card">
+      <h3>Línea 155 — Violencia de género</h3>
+      <div class="crisis-num">155</div>
+      <p>Policía Nacional / Ministerio de Igualdad y Equidad. Para mujeres adultas mayores víctimas de violencia de género. Orientación jurídica, apoyo en salud y rutas de protección. Atiende de forma confidencial y especializada.</p>
+      <span class="crisis-horario">📞 24 horas · 7 días · Gratuita</span><br>
+      <a href="https://www.policia.gov.co/contenido/linea-155-orientacion-mujeres-victimas" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;margin-top:.75rem">Ver descripción oficial Línea 155 →</a>
+    </div>
+    <div class="crisis-card">
+      <h3>Colombia Mayor — Prosperidad Social</h3>
+      <div class="crisis-num" style="font-size:1.3rem">01 8000 951 100</div>
+      <p>Prosperidad Social. Atención a adultos mayores beneficiarios del Programa Colombia Mayor. Orientación sobre subsidios, pagos, trámites y servicios sociales disponibles en el municipio.</p>
+      <span class="crisis-horario">📞 Lunes a viernes · Horario hábil · Gratuita</span><br>
+      <a href="https://prosperidadsocial.gov.co/colombia-mayor/" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;margin-top:.75rem">Ver descripción del programa →</a>
+    </div>
+    <div class="crisis-card">
+      <h3>Teleorientación Minsalud</h3>
+      <div class="crisis-num" style="font-size:1.3rem">018000 910 097</div>
+      <p>Ministerio de Salud y Protección Social. Orientación sobre rutas de atención en salud, programas disponibles, derechos de los adultos mayores y servicios del sistema de salud colombiano.</p>
+      <span class="crisis-horario">📞 Horario hábil · Nacional · Gratuita</span><br>
+      <a href="https://www.minsalud.gov.co/Proteccion-Social/promocion-social/Paginas/envejecimiento-vejez.aspx" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;margin-top:.75rem">Ver servicios Minsalud →</a>
+    </div>
+  </div>
+  <div class="crisis-nota">
+    <p>⚠ <strong>Importante:</strong> Si hay riesgo vital inmediato (caída grave, pérdida de conciencia, dolor en el pecho), llama primero al <strong>123</strong>. El 106 es para crisis emocionales y orientación psicosocial.</p>
+  </div>
+</section>
+
+<!-- CUIDADORES -->
+<section class="cuidadores" id="cuidadores">
+  <p class="sec-label">Red de apoyo</p>
+  <h2 class="sec-title">Para cuidadores: también tú importas</h2>
+  <div class="divider"></div>
+  <div class="cuid-grid">
+    <div class="cuid-main">
+      <h3>Síndrome del cuidador</h3>
+      <p>El cuidado prolongado genera agotamiento físico, emocional y social. Reconocerlo a tiempo es fundamental para sostener el cuidado sin descuidarse.</p>
+      <p><strong>Señales de alerta:</strong></p>
+      <ul class="burnout-list">
+        <li>Cansancio constante que no mejora con el descanso</li>
+        <li>Irritabilidad, tristeza o ansiedad sin causa aparente</li>
+        <li>Descuido de la propia salud y actividades personales</li>
+        <li>Culpa al dedicar tiempo a uno mismo</li>
+        <li>Aislamiento progresivo de amigos y familia</li>
+      </ul>
+      <div class="zarit-box">
+        <strong>Escala de Zarit</strong>
+        <p>22 ítems para evaluar la sobrecarga del cuidador. Identifica niveles leve, moderada e intensa. Versión reducida Zarit-7 disponible.</p>
+      </div>
+    </div>
+    <div class="cuid-side">
+      <div class="autocuid-card">
+        <h4>Estrategias de autocuidado</h4>
+        <div class="autocuid-items">
+          <div class="autocuid-item"><span class="check-t">✓</span>Establecer límites claros y turnos de cuidado compartido</div>
+          <div class="autocuid-item"><span class="check-t">✓</span>Mantener al menos una actividad placentera propia por semana</div>
+          <div class="autocuid-item"><span class="check-t">✓</span>Unirse a grupos de apoyo para cuidadores (presencial o en línea)</div>
+          <div class="autocuid-item"><span class="check-t">✓</span>Informarse sobre la condición del familiar para reducir la incertidumbre</div>
+          <div class="autocuid-item"><span class="check-t">✓</span>Pedir ayuda profesional sin considerarlo un fracaso</div>
+        </div>
+      </div>
+      <div class="guia-card">
+        <h4>Comunicación con personas con deterioro cognitivo</h4>
+        <p>Pequeños cambios reducen la frustración y mejoran la calidad del vínculo.</p>
+        <div class="guia-tips">
+          <div class="guia-tip">✦ Hablar despacio, con frases cortas y voz clara</div>
+          <div class="guia-tip">✦ No corregir ni contradecir: validar la emoción</div>
+          <div class="guia-tip">✦ Ofrecer opciones simples, no preguntas abiertas</div>
+          <div class="guia-tip">✦ Usar el nombre de la persona al iniciar la interacción</div>
+          <div class="guia-tip">✦ Mantener contacto visual y lenguaje corporal calmado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENTRENAMIENTO CUIDADORES -->
+<section class="entrena" id="entrena">
+  <p class="sec-label">Formación especializada</p>
+  <h2 class="sec-title">Campo de entrenamiento para cuidadores</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">Cuidar bien requiere preparación. Protocolo de actuación ante crisis, manejo de demencias y recursos de formación oficiales con links directos.</p>
+  <div class="entrena-grid">
+    <div class="entrena-col">
+      <div class="entrena-card">
+        <h3>🚨 Cómo actuar ante una crisis emocional</h3>
+        <p>Una crisis puede manifestarse como llanto inconsolable, agitación, desorientación súbita o expresiones de desesperanza. Sigue estos pasos:</p>
+        <div class="entrena-steps">
+          <div class="entrena-step"><span class="step-badge">1</span>Mantén la calma. Tu estado emocional se contagia. Baja el tono de voz.</div>
+          <div class="entrena-step"><span class="step-badge">2</span>No minimices: evita "no es para tanto". Di: "Estoy aquí contigo".</div>
+          <div class="entrena-step"><span class="step-badge">3</span>Retira estímulos que aumenten la agitación: ruido, televisión, personas extra.</div>
+          <div class="entrena-step"><span class="step-badge">4</span>Ofrece presencia calmada: siéntate a su lado, contacto suave si lo permite.</div>
+          <div class="entrena-step"><span class="step-badge">5</span>Si hay riesgo de autolesión o la crisis no cede en 30 min, llama al 106 o al 123.</div>
+          <div class="entrena-step"><span class="step-badge">6</span>Después de la crisis, documenta el desencadenante para prevenir nuevos episodios.</div>
+        </div>
+      </div>
+      <div class="entrena-card">
+        <h3>🧠 Preparación para cuidar a personas con demencia</h3>
+        <div class="entrena-steps">
+          <div class="entrena-step"><span class="step-badge verde">1</span>Infórmate sobre la etapa: leve, moderada o avanzada determinan las necesidades.</div>
+          <div class="entrena-step"><span class="step-badge verde">2</span>Establece rutinas predecibles: reducen la ansiedad y los episodios de agitación.</div>
+          <div class="entrena-step"><span class="step-badge verde">3</span>Usa la validación emocional: acompaña sin corregir la realidad de la persona.</div>
+          <div class="entrena-step"><span class="step-badge verde">4</span>Adapta el entorno: retira objetos peligrosos, mejora iluminación, señaliza espacios.</div>
+          <div class="entrena-step"><span class="step-badge verde">5</span>Anticipa las "horas difíciles" (atardecer) con actividades calmantes.</div>
+          <div class="entrena-step"><span class="step-badge verde">6</span>Cuídate tú también: el agotamiento del cuidador es la mayor amenaza al cuidado.</div>
+        </div>
+      </div>
+    </div>
+    <div class="entrena-col">
+      <div class="entrena-card">
+        <h3>🎓 Formación oficial para cuidadores — Links directos</h3>
+        <p>Entidades que ofrecen formación gratuita o de bajo costo en Colombia:</p>
+        <div class="entrena-steps" style="margin-bottom:1rem">
+          <div class="entrena-step"><span class="step-badge" style="background:var(--azul)">▸</span><strong>SENA:</strong> cursos virtuales gratuitos de cuidado del adulto mayor, gerontología y primeros auxilios.</div>
+          <div class="entrena-step"><span class="step-badge" style="background:var(--azul)">▸</span><strong>Ministerio de Salud:</strong> módulos de formación en cuidado de personas mayores para agentes comunitarios.</div>
+          <div class="entrena-step"><span class="step-badge" style="background:var(--azul)">▸</span><strong>Fundación Saldarriaga Concha:</strong> guías y publicaciones gratuitas sobre envejecimiento y cuidado.</div>
+          <div class="entrena-step"><span class="step-badge" style="background:var(--azul)">▸</span><strong>Cruz Roja Colombiana:</strong> cursos presenciales y virtuales de primeros auxilios para contextos de cuidado.</div>
+        </div>
+        <a href="https://www.sena.edu.co/es-co/Noticias/Paginas/noticia.aspx?IdNoticia=9127" target="_blank" class="link-btn" style="display:block;margin-bottom:.4rem">SENA — Formación para cuidadores →</a>
+        <a href="https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/PS/Curriculo%20PROFUNDIZACION%20ASISTENCIA%20INTEGRAL%20A%20PERSONAS%20MAYORES.pdf" target="_blank" class="link-btn" style="display:block;margin-bottom:.4rem">Minsalud — Currículo asistencia integral →</a>
+        <a href="https://www.saldarriagaconcha.org/personas-mayores/" target="_blank" class="link-btn" style="display:block;margin-bottom:.4rem">Fundación Saldarriaga Concha →</a>
+        <a href="https://www.crc.edu.co" target="_blank" class="link-btn tierra" style="display:block">Cruz Roja — Primeros auxilios →</a>
+      </div>
+      <div class="entrena-card">
+        <h3>🩺 Primeros auxilios para situaciones frecuentes</h3>
+        <div class="entrena-steps">
+          <div class="entrena-step"><span class="step-badge urgente">!</span><strong>Caída:</strong> no mover si hay dolor intenso o deformidad. Llamar al 123. Mantener caliente y tranquila.</div>
+          <div class="entrena-step"><span class="step-badge urgente">!</span><strong>Pérdida de conciencia:</strong> verificar respiración, posición lateral de seguridad, llamar al 123.</div>
+          <div class="entrena-step"><span class="step-badge urgente">!</span><strong>Atragantamiento:</strong> aplicar maniobra de Heimlich solo si no puede toser. Llamar al 123.</div>
+          <div class="entrena-step"><span class="step-badge urgente">!</span><strong>Crisis hipertensiva:</strong> sentar, ambiente tranquilo, no dar medicamentos, ir a urgencias.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRUEBAS -->
+<section class="recursos" id="recursos">
+  <p class="sec-label">Herramientas validadas</p>
+  <h2 class="sec-title">Pruebas</h2>
+  <div class="divider"></div>
+  <p class="sec-desc">Instrumentos de evaluación en gerontología clínica. Cada tarjeta incluye una muestra de ítems de la prueba y un link a la descripción detallada oficial. Se indica si está validada en Colombia.</p>
+  <div class="rec-grid">
+    <div class="rec-card">
+      <div class="rec-icon">📋</div>
+      <h3>MMSE</h3>
+      <p>Mini-Mental State Examination. 30 ítems en 6 dominios cognitivos. Tiempo: ~10 min. Puntuación máxima: 30 pts. Punto de corte ≤24 sugiere deterioro.</p>
+      <div style="background:var(--beige);border-radius:8px;padding:10px 12px;margin:.6rem 0;font-size:12px;color:#6B7A8D">
+        <strong style="color:var(--tierra);display:block;margin-bottom:4px">Muestra de ítems:</strong>
+        "¿En qué año estamos?" · "¿Puede repetir estas palabras: casa, árbol, avión?" · "Reste 7 a 100, y siga restando" · "Escriba una oración completa"
+      </div>
+      <span class="val-badge val-si">✓ Validado en Colombia — estudio 4.034 adultos mayores Antioquia</span>
+      <a href="https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/anexo-instrumentos-valoracion-ruta-promocion.pdf" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;display:block;margin-top:.5rem">Ver el MMSE en el anexo oficial Minsalud →</a>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">🧩</div>
+      <h3>MoCA</h3>
+      <p>Montreal Cognitive Assessment. 30 ítems en 8 dominios. Sensibilidad del 90% para DCL frente al 18% del MMSE. Tiempo: ~10 min. Punto de corte: ≤25.</p>
+      <div style="background:var(--beige);border-radius:8px;padding:10px 12px;margin:.6rem 0;font-size:12px;color:#6B7A8D">
+        <strong style="color:var(--tierra);display:block;margin-bottom:4px">Muestra de ítems:</strong>
+        Copia de un cubo · Dibujo de un reloj · Nombrar animales · Repetir dígitos hacia atrás · Recordar 5 palabras tras 5 min
+      </div>
+      <span class="val-badge val-si">✓ Validado en español — ampliamente usado en Colombia</span>
+      <a href="https://www.alter.es/pdfs/Test_de_Moca_v3.pdf" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;display:block;margin-top:.5rem">Ver el MoCA v3 completo en español →</a>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">💬</div>
+      <h3>GDS-15</h3>
+      <p>Escala de Depresión Geriátrica (Yesavage). 15 preguntas sí/no. Adaptada al lenguaje del adulto mayor. Punto de corte: ≥6 = probable depresión. Tiempo: 5 min.</p>
+      <div style="background:var(--beige);border-radius:8px;padding:10px 12px;margin:.6rem 0;font-size:12px;color:#6B7A8D">
+        <strong style="color:var(--tierra);display:block;margin-bottom:4px">Muestra de ítems:</strong>
+        "¿Está satisfecho/a con su vida?" · "¿Se siente lleno/a de energía?" · "¿Se siente a menudo indefenso/a?" · "¿Prefiere quedarse en casa en vez de salir?"
+      </div>
+      <span class="val-badge val-si">✓ Validada en Colombia y América Latina</span>
+      <a href="https://getm.sen.es/profesionales/escalas-de-valoracion/26-getm/escalas-de-valoracion/72-escala-de-depresion-geriatrica-version-de-15-items-yesavage-gds-15" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;display:block;margin-top:.5rem">Ver las 15 preguntas del GDS con instrucciones →</a>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">📊</div>
+      <h3>Escala de Zarit</h3>
+      <p>22 ítems tipo Likert (0–4) para sobrecarga del cuidador. Puntaje: 0–46 leve, 47–55 moderada, ≥56 intensa. Versión reducida Zarit-7 disponible.</p>
+      <div style="background:var(--beige);border-radius:8px;padding:10px 12px;margin:.6rem 0;font-size:12px;color:#6B7A8D">
+        <strong style="color:var(--tierra);display:block;margin-bottom:4px">Muestra de ítems:</strong>
+        "¿Siente que su familiar le pide más ayuda de la que necesita?" · "¿Se siente agotado/a cuando está con él/ella?" · "¿Ha perdido el control de su vida?"
+      </div>
+      <span class="val-badge val-si">✓ Validada en Colombia — Universidad Nacional</span>
+      <a href="https://www.utpl.edu.ec/carreras/sites/default/files/Zarit.pdf" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;display:block;margin-top:.5rem">Ver los 22 ítems del Zarit →</a>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">📄</div>
+      <h3>GAI</h3>
+      <p>Geriatric Anxiety Inventory. 20 ítems de acuerdo/desacuerdo diseñados específicamente para adultos mayores. Punto de corte: ≥9 = ansiedad clínica.</p>
+      <div style="background:var(--beige);border-radius:8px;padding:10px 12px;margin:.6rem 0;font-size:12px;color:#6B7A8D">
+        <strong style="color:var(--tierra);display:block;margin-bottom:4px">Muestra de ítems:</strong>
+        "Me preocupo mucho por las cosas pequeñas" · "Me siento a menudo inquieto/a e intranquilo/a" · "Siento que debo estar haciendo algo todo el tiempo"
+      </div>
+      <span class="val-badge val-parcial">⚠ Validación formal en Colombia en proceso</span>
+      <a href="https://espace.library.uq.edu.au/data/UQ_7924/gb_ig.pdf?Expires=1782243186&Key-Pair-Id=APKAJKNBJ4MJBJNC6NLQ&Signature=A~wSTzPcXY4zBMQjS9Sy~8MlTrgk~w5G8e2NSxHQnGD4ccH2PlYfOInKbshrvrbs0cuipkd3PeN6Y7A-8fFhkapuYnCkqYtxHn23Dqma2WfNEO16jdQK7ZWp6RVEfPxtqeMf6pzsgGLWFEzxiLzihlV2mWc66AF72jmkqDGLY1kqqmfXP0PZLsqxEC-0oqZlz2jZIjiECla-seLDza0OxmhknXu1YDe5JeBbcFZYl0edOclOdMe6GmQo14Vi2tWBm3p8Z~0U50pdZsOKH21tQInu8cY0ZqUkwJtU6OjM4Hn~6Oc72phQkrcV5iDz7qelvX4F4OhvkPA0LGcU5KjiAQ__" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;display:block;margin-top:.5rem">Ver el instrumento GAI completo →</a>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">🔬</div>
+      <h3>Índice de Barthel</h3>
+      <p>10 actividades básicas de la vida diaria (ABVD). Puntuación 0–100: 100 = independencia total, &lt;20 = dependencia total. Tiempo: 5 min.</p>
+      <div style="background:var(--beige);border-radius:8px;padding:10px 12px;margin:.6rem 0;font-size:12px;color:#6B7A8D">
+        <strong style="color:var(--tierra);display:block;margin-bottom:4px">Actividades evaluadas:</strong>
+        Alimentación · Baño · Vestido · Aseo personal · Deposición · Micción · Uso del retrete · Traslados · Deambulación · Escaleras
+      </div>
+      <span class="val-badge val-si">✓ Ampliamente validado y usado en Colombia</span>
+      <a href="https://www.samiuc.es/indice-de-barthel/" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;display:block;margin-top:.5rem">Ver las 10 actividades del Barthel con puntuación →</a>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">😔</div>
+      <h3>Escala UCLA de Soledad</h3>
+      <p>20 ítems tipo Likert (1–4) que miden sentimiento subjetivo de soledad. Versión corta UCLA-3 disponible para cribado rápido.</p>
+      <div style="background:var(--beige);border-radius:8px;padding:10px 12px;margin:.6rem 0;font-size:12px;color:#6B7A8D">
+        <strong style="color:var(--tierra);display:block;margin-bottom:4px">Muestra de ítems:</strong>
+        "¿Con qué frecuencia siente que hay personas que lo entienden?" · "¿Con qué frecuencia se siente solo/a?" · "¿Con qué frecuencia siente que le falta compañía?"
+      </div>
+      <span class="val-badge val-si">✓ Validez de contenido y facial en Colombia — U. Javeriana (2022)</span>
+      <a href="http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0123-90152022000100097" target="_blank" class="link-btn" style="font-size:11.5px;padding:6px 12px;display:block;margin-top:.5rem">Ver la escala UCLA validada en Colombia →</a>
+    </div>
+  </div>
+  <div class="nota-validacion">
+    <p><strong>Sobre la validación:</strong> ✓ indica estudios psicométricos formales en población colombiana o hispanohablante. ⚠ indica uso amplio sin validación local publicada. Consultar siempre la versión más actualizada antes de aplicar en contexto clínico o investigativo.</p>
+  </div>
+</section>
+
+<!-- BIBLIOGRAFÍA -->
+<section class="biblio" id="biblio">
+  <p class="sec-label">Referencias académicas y enlaces</p>
+  <h2 class="sec-title">Bibliografía y fuentes</h2>
+  <div class="divider"></div>
+
+  <p style="font-size:13.5px;color:#6B7A8D;margin-bottom:2rem;max-width:680px">Todas las referencias académicas, normativas y recursos digitales utilizados en esta página. Los links llevan directamente a la fuente original.</p>
+
+  <!-- POLÍTICAS Y NORMATIVA -->
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#4A3880;margin-bottom:1rem;font-weight:600">Políticas y normativa</p>
+  <div class="bib-list" style="margin-bottom:2rem">
+    <div class="bib-item"><p>Naciones Unidas. (2002). <em>Declaración Política y Plan de Acción Internacional de Madrid sobre el Envejecimiento.</em> Segunda Asamblea Mundial, Madrid.</p><p class="bib-nota">→ <a href="https://www.un.org/esa/socdev/documents/ageing/MIPAA/political-declaration-sp.pdf" target="_blank" style="color:#7C6BAE">Ver documento ONU</a></p></div>
+    <div class="bib-item"><p>Organización Mundial de la Salud. (2002). <em>Envejecimiento activo: Un marco político.</em> Revista Española de Geriatría y Gerontología, 37(S2), 74–105.</p><p class="bib-nota">→ <a href="https://apps.who.int/gb/ebwha/pdf_files/eb115/b115_29-sp.pdf" target="_blank" style="color:#7C6BAE">Ver marco OMS</a></p></div>
+    <div class="bib-item"><p>Organización de Estados Americanos. (1988). <em>Protocolo de San Salvador.</em> Protocolo adicional a la Convención Americana sobre Derechos Humanos.</p><p class="bib-nota">→ <a href="https://www.oas.org/juridico/spanish/tratados/a-52.html" target="_blank" style="color:#7C6BAE">Ver protocolo OEA</a></p></div>
+    <div class="bib-item"><p>Organización de Estados Americanos. (2015). <em>Convención Interamericana sobre la Protección de los Derechos Humanos de las Personas Mayores.</em></p><p class="bib-nota">→ <a href="https://www.oas.org/es/sla/ddi/tratados_multilaterales_interamericanos_A-70_derechos_humanos_personas_mayores.asp" target="_blank" style="color:#7C6BAE">Ver Convención OEA</a></p></div>
+    <div class="bib-item"><p>CEPAL. (2003). <em>Estrategia Regional de Implementación para América Latina y el Caribe del Plan de Acción Internacional de Madrid sobre el Envejecimiento.</em></p><p class="bib-nota">→ <a href="https://repositorio.cepal.org/handle/11362/22453" target="_blank" style="color:#7C6BAE">Ver estrategia CEPAL</a></p></div>
+    <div class="bib-item"><p>Colombia. (1991). <em>Constitución Política de Colombia, Artículo 46.</em> Asamblea Nacional Constituyente.</p><p class="bib-nota">→ <a href="https://www.constitucioncolombia.com/titulo-2/capitulo-2/articulo-46" target="_blank" style="color:#7C6BAE">Ver artículo 46</a></p></div>
+    <div class="bib-item"><p>Colombia. (2008). <em>Ley 1251 de 2008: Normas para la protección, promoción y defensa de los derechos de los adultos mayores.</em> Diario Oficial, noviembre 27.</p><p class="bib-nota">→ <a href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=33964" target="_blank" style="color:#7C6BAE">Ver ley completa</a></p></div>
+    <div class="bib-item"><p>Ministerio de Salud y Protección Social. (2015). <em>Política Colombiana de Envejecimiento Humano y Vejez 2015–2024.</em> Bogotá: Minsalud.</p><p class="bib-nota">→ <a href="https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/DE/PS/Pol%C3%ADtica-colombiana-envejecimiento-humano-vejez-2015-2024.pdf" target="_blank" style="color:#7C6BAE">Ver política oficial (PDF)</a></p></div>
+  </div>
+
+  <!-- PROGRAMAS INSTITUCIONALES -->
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#4A3880;margin-bottom:1rem;font-weight:600">Programas institucionales</p>
+  <div class="bib-list" style="margin-bottom:2rem">
+    <div class="bib-item"><p>Gobernación del Atlántico. <em>Programa de Atención al Adulto Mayor.</em> Secretaría de Salud.</p><p class="bib-nota">→ <a href="https://www.atlantico.gov.co/index.php/adulto-mayor" target="_blank" style="color:#7C6BAE">atlantico.gov.co/adulto-mayor</a></p></div>
+    <div class="bib-item"><p>Ministerio de Salud y Protección Social. <em>Observatorio Nacional de Envejecimiento y Vejez (OEV).</em> SISPRO.</p><p class="bib-nota">→ <a href="https://www.sispro.gov.co/observatorios/onenvejecimientovejez/Paginas/Observatorio-Nacional-de-Envejecimiento-y-Vejez.aspx" target="_blank" style="color:#7C6BAE">Ver Observatorio OEV</a></p></div>
+    <div class="bib-item"><p>Ministerio de Salud y Protección Social. <em>Línea 106 — Salud Mental.</em> Programa de atención en salud mental.</p><p class="bib-nota">→ <a href="https://www.minsalud.gov.co/salud/publica/salud-mental/Paginas/linea-106.aspx" target="_blank" style="color:#7C6BAE">Ver programa Línea 106</a></p></div>
+    <div class="bib-item"><p>Prosperidad Social. <em>Programa Colombia Mayor.</em> Subsidio económico para adultos mayores en pobreza extrema.</p><p class="bib-nota">→ <a href="https://prosperidadsocial.gov.co/colombia-mayor/" target="_blank" style="color:#7C6BAE">prosperidadsocial.gov.co/colombia-mayor</a></p></div>
+    <div class="bib-item"><p>Alcaldía de Barranquilla. <em>Centros de Vida para Adultos Mayores.</em> Secretaría de Gestión Social.</p><p class="bib-nota">→ <a href="https://barranquilla.gov.co/gestionsocial/centros-de-vida" target="_blank" style="color:#7C6BAE">barranquilla.gov.co/centros-de-vida</a></p></div>
+    <div class="bib-item"><p>Función Pública. <em>Línea Única de Emergencias Nacional 123.</em></p><p class="bib-nota">→ <a href="https://www1.funcionpublica.gov.co/preguntas-frecuentes/-/asset_publisher/sqxafjubsrEu/content/linea-unica-de-emergencias-nacional-123/28585938" target="_blank" style="color:#7C6BAE">Ver descripción oficial Línea 123</a></p></div>
+    <div class="bib-item"><p>Instituto Colombiano de Bienestar Familiar. <em>Línea 141.</em> Atención a adultos mayores en situación de vulneración.</p><p class="bib-nota">→ <a href="https://www.icbf.gov.co/noticias/linea-141" target="_blank" style="color:#7C6BAE">icbf.gov.co/linea-141</a></p></div>
+    <div class="bib-item"><p>Policía Nacional de Colombia. <em>Línea 155 — Orientación a mujeres víctimas de violencia.</em></p><p class="bib-nota">→ <a href="https://www.policia.gov.co/contenido/linea-155-orientacion-mujeres-victimas" target="_blank" style="color:#7C6BAE">policia.gov.co/linea-155</a></p></div>
+    <div class="bib-item"><p>Fundación Saldarriaga Concha, Fedesarrollo, PROESA y DANE. (2023). <em>Misión Colombia Envejece — Una Investigación Viva.</em> Bogotá. 597 páginas.</p><p class="bib-nota">→ <a href="https://www.saldarriagaconcha.org/mision-colombia-envejece/" target="_blank" style="color:#7C6BAE">Ver informe completo</a></p></div>
+  </div>
+
+  <!-- INVESTIGACIONES Y ESTUDIOS -->
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#4A3880;margin-bottom:1rem;font-weight:600">Investigaciones y estudios</p>
+  <div class="bib-list" style="margin-bottom:2rem">
+    <div class="bib-item"><p>Baltes, P. B., & Baltes, M. M. (1990). Psychological perspectives on successful aging. En <em>Successful aging</em> (pp. 1–34). Cambridge University Press.</p><p class="bib-nota">→ Modelo SOC de Selección, Optimización y Compensación. Estrategias adaptativas en la vejez.</p></div>
+    <div class="bib-item"><p>Carstensen, L. L. (1991). Selectivity theory: Social activity in life-span context. <em>Annual Review of Gerontology and Geriatrics, 11,</em> 195–217.</p><p class="bib-nota">→ Teoría de la selectividad socioemocional. Explica la priorización de relaciones significativas en la vejez.</p></div>
+    <div class="bib-item"><p>Redalyc. (2022). Percepción del envejecimiento y bienestar en adultos mayores del Hogar Geriátrico San Camilo, Barranquilla. <em>Revista de Gerontología.</em></p><p class="bib-nota">→ <a href="https://dialnet.unirioja.es/servlet/articulo?codigo=10517377" target="_blank" style="color:#7C6BAE">Ver estudio Dialnet</a></p></div>
+    <div class="bib-item"><p>Calidad de vida y salud autopercibida en adultos mayores del Caribe colombiano. <em>Redalyc.</em></p><p class="bib-nota">→ <a href="https://www.redalyc.org/journal/817/81775201004/" target="_blank" style="color:#7C6BAE">Ver estudio Redalyc</a></p></div>
+    <div class="bib-item"><p>Percepciones sobre institucionalización del adulto mayor en Barranquilla. <em>Redalyc.</em></p><p class="bib-nota">→ <a href="https://www.redalyc.org/journal/6732/673278576012/html/" target="_blank" style="color:#7C6BAE">Ver estudio Redalyc</a></p></div>
+    <div class="bib-item"><p>Universidad del Atlántico. (2020). <em>Nutrición y acceso a alimentos en adultos mayores — Centros de Vida de Barranquilla.</em></p><p class="bib-nota">→ <a href="http://investigaciones.uniatlantico.edu.co/omp/index.php/catalog/catalog/book/107" target="_blank" style="color:#7C6BAE">Ver publicación Universidad del Atlántico</a></p></div>
+    <div class="bib-item"><p>Envejecimiento y desigualdades en mortalidad del adulto mayor en Colombia. <em>Scielo Colombia.</em></p><p class="bib-nota">→ <a href="http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0120-386X2017000300369" target="_blank" style="color:#7C6BAE">Ver estudio Scielo</a></p></div>
+    <div class="bib-item"><p>CEPAL. <em>Proyecciones demográficas 2030–2060 para América Latina y el Caribe.</em></p><p class="bib-nota">→ <a href="https://www.cepal.org/es/notas/cuarto-examen-evaluacion-la-aplicacion-plan-accion-internacional-madrid-envejecimiento" target="_blank" style="color:#7C6BAE">Ver informe CEPAL</a></p></div>
+  </div>
+
+  <!-- INSTRUMENTOS DE EVALUACIÓN -->
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#4A3880;margin-bottom:1rem;font-weight:600">Instrumentos de evaluación</p>
+  <div class="bib-list" style="margin-bottom:2rem">
+    <div class="bib-item"><p>Folstein, M., Folstein, S. E., & McHugh, P. R. (1975). Mini-Mental State Examination (MMSE). <em>Journal of Psychiatric Research, 12</em>(3), 189–198.</p><p class="bib-nota">→ <a href="https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/anexo-instrumentos-valoracion-ruta-promocion.pdf" target="_blank" style="color:#7C6BAE">Ver instrumento — Anexo oficial Minsalud (PDF)</a></p></div>
+    <div class="bib-item"><p>Nasreddine, Z. S., et al. (2005). The Montreal Cognitive Assessment (MoCA). <em>Journal of the American Geriatrics Society, 53</em>(4), 695–699.</p><p class="bib-nota">→ <a href="https://www.alter.es/pdfs/Test_de_Moca_v3.pdf" target="_blank" style="color:#7C6BAE">Ver MoCA v3 en español (PDF)</a></p></div>
+    <div class="bib-item"><p>Yesavage, J. A., et al. (1982). Development and validation of a geriatric depression screening scale (GDS-15). <em>Journal of Psychiatric Research, 17</em>(1), 37–49.</p><p class="bib-nota">→ <a href="https://getm.sen.es/profesionales/escalas-de-valoracion/26-getm/escalas-de-valoracion/72-escala-de-depresion-geriatrica-version-de-15-items-yesavage-gds-15" target="_blank" style="color:#7C6BAE">Ver los 15 ítems completos — GETM</a></p></div>
+    <div class="bib-item"><p>Zarit, S. H., Reever, K. E., & Bach-Peterson, J. (1980). Relatives of the impaired elderly: Correlates of feelings of burden. <em>The Gerontologist, 20</em>(6), 649–655.</p><p class="bib-nota">→ <a href="https://www.utpl.edu.ec/carreras/sites/default/files/Zarit.pdf" target="_blank" style="color:#7C6BAE">Ver escala de Zarit completa (PDF)</a></p></div>
+    <div class="bib-item"><p>Pachana, N. A., et al. (2007). Development and validation of the Geriatric Anxiety Inventory (GAI). <em>International Psychogeriatrics, 19</em>(1), 103–114.</p><p class="bib-nota">→ <a href="https://espace.library.uq.edu.au/data/UQ_7924/gb_ig.pdf?Expires=1782243186&Key-Pair-Id=APKAJKNBJ4MJBJNC6NLQ&Signature=A~wSTzPcXY4zBMQjS9Sy~8MlTrgk~w5G8e2NSxHQnGD4ccH2PlYfOInKbshrvrbs0cuipkd3PeN6Y7A-8fFhkapuYnCkqYtxHn23Dqma2WfNEO16jdQK7ZWp6RVEfPxtqeMf6pzsgGLWFEzxiLzihlV2mWc66AF72jmkqDGLY1kqqmfXP0PZLsqxEC-0oqZlz2jZIjiECla-seLDza0OxmhknXu1YDe5JeBbcFZYl0edOclOdMe6GmQo14Vi2tWBm3p8Z~0U50pdZsOKH21tQInu8cY0ZqUkwJtU6OjM4Hn~6Oc72phQkrcV5iDz7qelvX4F4OhvkPA0LGcU5KjiAQ__" target="_blank" style="color:#7C6BAE">Ver instrumento GAI completo (PDF)</a></p></div>
+    <div class="bib-item"><p>Mahoney, F. I., & Barthel, D. W. (1965). Functional evaluation: the Barthel Index. <em>Maryland State Medical Journal, 14,</em> 61–65.</p><p class="bib-nota">→ <a href="https://www.samiuc.es/indice-de-barthel/" target="_blank" style="color:#7C6BAE">Ver Índice de Barthel con puntuación — SAMIUC</a></p></div>
+    <div class="bib-item"><p>Carreño-Moreno, S., et al. (2022). Validez de la escala de soledad UCLA en cuidadores de pacientes crónicos en Colombia. <em>Investigación en Enfermería: Imagen y Desarrollo, 24.</em></p><p class="bib-nota">→ <a href="http://www.scielo.org.co/scielo.php?script=sci_arttext&pid=S0123-90152022000100097" target="_blank" style="color:#7C6BAE">Ver validación escala UCLA — Scielo Colombia</a></p></div>
+  </div>
+
+  <!-- RECURSOS DE FORMACIÓN -->
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#4A3880;margin-bottom:1rem;font-weight:600">Recursos de formación para cuidadores</p>
+  <div class="bib-list">
+    <div class="bib-item"><p>SENA — Servicio Nacional de Aprendizaje. <em>Cursos virtuales gratuitos: cuidado del adulto mayor y gerontología.</em></p><p class="bib-nota">→ <a href="https://www.sena.edu.co/es-co/Noticias/Paginas/noticia.aspx?IdNoticia=9127" target="_blank" style="color:#7C6BAE">sena.edu.co — Formación para cuidadores</a></p></div>
+    <div class="bib-item"><p>Fundación Saldarriaga Concha. <em>Recursos y publicaciones sobre envejecimiento y cuidado.</em></p><p class="bib-nota">→ <a href="https://www.saldarriagaconcha.org/personas-mayores/" target="_blank" style="color:#7C6BAE">saldarriagaconcha.org/personas-mayores</a></p></div>
+    <div class="bib-item"><p>Cruz Roja Colombiana. <em>Cursos de primeros auxilios — presencial y virtual.</em></p><p class="bib-nota">→ <a href="https://www.crc.edu.co" target="_blank" style="color:#7C6BAE">crc.edu.co — Cruz Roja Colombiana</a></p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Madurar<span>Arte</span></div>
+  <p>Psicología del Envejecimiento · Región Caribe · Colombia</p>
+  <p>Recurso académico y profesional para el acompañamiento integral del envejecimiento.</p>
+</footer>
+
+</body>
+</html>
